@@ -9,6 +9,8 @@ import {
   InputSectionCheckBox,
   InputSectionFile,
 } from "@repo/ui/forms/sections";
+import { ProgressBar } from "@repo/ui/progress";
+import { StopWatch } from "@repo/ui/timer";
 import { Page } from "#components";
 import { usePageTranslation } from "#hooks";
 import { createGetStaticProps, getStaticExportPaths } from "#server";
@@ -118,9 +120,33 @@ function FileForm( { id, onSuccess }: IFileProps ) {
   return (
     <FormClient< IFieldName >
       id={ id }
+      onReset={ async () => changeProgress( undefined ) }
       onSubmit={ handleSubmit }
-      submitButton={ ( _, isSubmitting ) =>
-        t( ( t ) => ( isSubmitting ? t.form.submitting : t.form.submit ) )
+      submitButton={ () => t( ( t ) => t.form.submit ) }
+      progressElement={
+        ! progress
+          ? undefined
+          : ( progressID, formState ) => (
+              <ProgressBar
+                id={ progressID }
+                total={ progress.total }
+                current={ progress.current }
+              >
+                <span>{ t( ( t ) => t.form.submitting ) }</span>
+                { formState.status === "initializing" ? (
+                  0
+                ) : (
+                  <StopWatch
+                    startTime={ formState.startTime }
+                    endTime={
+                      ! ( formState.status === "ready" )
+                        ? undefined
+                        : formState.endTime
+                    }
+                  />
+                ) }
+              </ProgressBar>
+            )
       }
     >
       { ( formID ) => (

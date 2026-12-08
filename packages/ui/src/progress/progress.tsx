@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { Preformatted } from "#formatting";
 import { Label } from "#forms";
 import {
@@ -13,11 +14,19 @@ interface IProps
   extends IRequiredSome< IBaseComponentPropsWithChildren< "div" >, "id" > {
   current?: number;
   total: number;
+  labelClassName?: string;
 }
 
 export const ProgressBar = createBlockComponent( styles.block, Component );
 
-function Component( { id, current, total, children, ...props }: IProps ) {
+function Component( {
+  id,
+  current,
+  total,
+  children,
+  labelClassName,
+  ...props
+}: IProps ) {
   const ratio = total === 0 ? 0 : ( current ?? 0 / total );
 
   return (
@@ -30,7 +39,12 @@ function Component( { id, current, total, children, ...props }: IProps ) {
       >
         <Preformatted>{ ratio }</Preformatted>
       </progress>
-      <Label htmlFor={ id } separator={ "" }>
+
+      <Label
+        className={ clsx( styles.label, labelClassName ) }
+        htmlFor={ id }
+        separator={ "" }
+      >
         { children }
       </Label>
     </div>
