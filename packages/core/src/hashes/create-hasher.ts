@@ -1,5 +1,6 @@
 import {
   createAdler32,
+  createKeccak,
   createMD4,
   createMD5,
   createRIPEMD160,
@@ -22,31 +23,68 @@ export async function createHasher(
   let hasher: IHasher;
 
   switch ( hashType ) {
+    case "md4": {
+      hasher = await createMD4();
+
+      break;
+    }
+
     case "md5": {
       hasher = await createMD5();
 
       break;
     }
+
     case "sha1": {
       hasher = await createSHA1();
 
       break;
     }
 
-    case "sha3": {
-      hasher = await createSHA3();
+    case "sha2-224": {
+      hasher = await createSHA224();
 
       break;
     }
 
-    case "sha256": {
+    case "sha2-256": {
       hasher = await createSHA256();
 
       break;
     }
 
-    case "sha512": {
+    case "sha2-384": {
+      hasher = await createSHA384();
+
+      break;
+    }
+
+    case "sha2-512": {
       hasher = await createSHA512();
+
+      break;
+    }
+
+    case "sha3-224": {
+      hasher = await createSHA3( 224 );
+
+      break;
+    }
+
+    case "sha3-256": {
+      hasher = await createSHA3( 256 );
+
+      break;
+    }
+
+    case "sha3-384": {
+      hasher = await createSHA3( 384 );
+
+      break;
+    }
+
+    case "sha3-512": {
+      hasher = await createSHA3( 512 );
 
       break;
     }
@@ -56,33 +94,42 @@ export async function createHasher(
 
       break;
     }
-    case "md4": {
-      hasher = await createMD4();
 
-      break;
-    }
     case "ripemd160": {
       hasher = await createRIPEMD160();
 
       break;
     }
-    case "sha224": {
-      hasher = await createSHA224();
 
-      break;
-    }
-    case "sha384": {
-      hasher = await createSHA384();
-
-      break;
-    }
     case "sm3": {
       hasher = await createSM3();
 
       break;
     }
+
     case "whirlpool": {
       hasher = await createWhirlpool();
+
+      break;
+    }
+
+    case "keccak-224": {
+      hasher = await createKeccak( 224 );
+
+      break;
+    }
+    case "keccak-256": {
+      hasher = await createKeccak( 256 );
+
+      break;
+    }
+    case "keccak-384": {
+      hasher = await createKeccak( 384 );
+
+      break;
+    }
+    case "keccak-512": {
+      hasher = await createKeccak( 512 );
 
       break;
     }

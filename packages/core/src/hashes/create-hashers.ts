@@ -1,8 +1,14 @@
-import type { IHasher } from "hash-wasm";
 import { createHasher } from "./create-hasher.js";
-import type { ISupportedHash } from "./types.js";
+import {
+  type IHashers,
+  type ISupportedHash,
+  supportedHashes,
+} from "./types.js";
 
-type IHashers< HashType extends ISupportedHash > = Record< HashType, IHasher >;
+interface IResult< HashType extends ISupportedHash > {
+  hashTypes: ReadonlySet< HashType >;
+  hashers: IHashers< HashType >;
+}
 
 /**
  * Create hasher dictionary for one or more hash types.
@@ -11,30 +17,25 @@ type IHashers< HashType extends ISupportedHash > = Record< HashType, IHasher >;
  * @param inputHashers
  * A dictionary of hashers with unknown state.
  *
- * @returns A dictionary of hashes with reset state. If input hashers are provided,
+ * @returns
+ * A dictionary of hashers with reset state and resolved hash types used for them. If input hashers are provided, return them instead with reset state.
  */
 export async function createHashers< HashType extends ISupportedHash >(
-  hashTypeOrTypes: HashType | ReadonlySet< HashType >,
-  inputHashers?: IHashers< ISupportedHash >,
-): Promise< IHashers< HashType > > {
+  hashTypeOrTypes?: HashType | ReadonlySet< HashType >,
+  inputHashers?: IHashers< HashType >,
+): Promise< IResult< HashType > > {
   const resolvedHashers = (
     ! inputHashers ? {} : inputHashers
   ) as IHashers< HashType >;
+  const resolvedHashTypes = (
+    ! hashTypeOrTypes
+      ? supportedHashes
+      : typeof hashTypeOrTypes !== "string"
+        ? hashTypeOrTypes
+        : new Set( [ hashTypeOrTypes ] )
+  ) as ReadonlySet< HashType >;
 
-  if ( typeof hashTypeOrTypes === "string" ) {
-    const currentHasher = resolvedHashers[ hashTypeOrTypes ];
-
-    if ( ! currentHasher ) {
-      resolvedHashers[ hashTypeOrTypes ] =
-        await createHasher( hashTypeOrTypes );
-    } else {
-      resolvedHashers[ hashTypeOrTypes ].init();
-    }
-
-    return resolvedHashers;
-  }
-
-  for ( const hashType of hashTypeOrTypes.values() ) {
+  for ( const hashType of resolvedHashTypes.values() ) {
     const currentHasher = resolvedHashers[ hashType ];
 
     if ( ! currentHasher ) {
@@ -44,5 +45,10 @@ export async function createHashers< HashType extends ISupportedHash >(
     }
   }
 
-  return resolvedHashers;
+  const result: IResult< HashType > = {
+    hashTypes: resolvedHashTypes,
+    hashers: resolvedHashers,
+  };
+
+  return result;
 }

@@ -107,8 +107,9 @@ function FileForm( { id, onSuccess }: IFileProps ) {
 
     isProgressShown && changeProgress( { current: 0, total: file.size } );
 
-    const hashes = await calculateHashes(
+    const { hashes } = await calculateHashes(
       file,
+      undefined,
       ! isProgressShown ? undefined : handleProgress,
     );
     const overview = { file, hashes } satisfies IFileOverview;
