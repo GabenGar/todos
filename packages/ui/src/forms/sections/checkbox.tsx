@@ -8,7 +8,7 @@ import { type IInputSectionProps, InputSection } from "./section";
 import styles from "./checkbox.module.scss";
 
 interface IInputSectionCheckBoxProps
-  extends Omit< IInputSectionProps, "defaultValue" >,
+  extends IInputSectionProps,
     Pick< IICheckBoxInputProps, "defaultChecked" > {
   inputRef?: Ref< HTMLInputElement >;
 }
@@ -22,6 +22,7 @@ function Component( {
   id,
   form,
   name,
+  defaultValue,
   defaultChecked,
   readOnly,
   required,
@@ -41,6 +42,7 @@ function Component( {
         required={ required }
         readOnly={ readOnly }
         disabled={ disabled }
+        defaultValue={ defaultValue }
         defaultChecked={ defaultChecked }
       />
       <Label className={ styles.label } htmlFor={ id } separator={ "" }>

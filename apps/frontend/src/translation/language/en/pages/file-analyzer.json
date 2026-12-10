@@ -9,6 +9,9 @@
     },
     "show-progress": {
       "label": "Show progress"
+    },
+    "hashes": {
+      "label": "Hashes"
     }
   }
 }

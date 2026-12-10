@@ -3,7 +3,7 @@ import { createBlockComponent } from "#meta";
 import { type IInputProps, Input } from "./input";
 
 export interface IICheckBoxInputProps
-  extends Omit< IInputProps, "defaultValue" | "value" > {}
+  extends Omit< IInputProps, "value" > {}
 
 export const CheckBoxInput = forwardRef<
   HTMLInputElement,

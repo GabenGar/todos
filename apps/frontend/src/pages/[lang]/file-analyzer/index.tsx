@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { calculateHashes } from "@repo/core/hashes";
+import { calculateHashes, supportedHashes } from "@repo/core/hashes";
 import type { IProgress } from "@repo/core/progress";
 import { sleep } from "@repo/core/utils";
 import { Overview, OverviewBody, OverviewHeader } from "@repo/ui/articles";
@@ -7,6 +7,7 @@ import { FileOverview, type IFileOverview } from "@repo/ui/files";
 import { FormClient, type IFormEvent } from "@repo/ui/forms";
 import {
   InputSectionCheckBox,
+  InputSectionCheckBoxes,
   InputSectionFile,
 } from "@repo/ui/forms/sections";
 import { ProgressBar } from "@repo/ui/progress";
@@ -18,7 +19,7 @@ import type { IPageNamespace } from "#translation";
 
 const namespace = "page-file-analyzer" satisfies IPageNamespace;
 
-function QRCodeReaderPage() {
+function FileAnalyzerPage() {
   const { t } = usePageTranslation( namespace );
   const [ fileOverview, changeFileOverview ] = useState< IFileOverview >();
   const title = t( ( t ) => t.title );
@@ -64,6 +65,10 @@ function FileForm( { id, onSuccess }: IFileProps ) {
     SHOW_PROGRESS: {
       name: "is-showing-progress",
       label: t( ( t ) => t.form[ "show-progress" ].label ),
+    },
+    HASHES: {
+      name: "hashes",
+      label: t( ( t ) => t.form[ "hashes" ].label ),
     },
   } as const;
   type IFieldName = ( typeof FIELD )[ keyof typeof FIELD ][ "name" ];
@@ -135,7 +140,7 @@ function FileForm( { id, onSuccess }: IFileProps ) {
               >
                 <span>{ t( ( t ) => t.form.submitting ) }</span>
                 { formState.status === "initializing" ? (
-                  0
+                  <span>0</span>
                 ) : (
                   <StopWatch
                     startTime={ formState.startTime }
@@ -169,6 +174,22 @@ function FileForm( { id, onSuccess }: IFileProps ) {
           >
             { FIELD.SHOW_PROGRESS.label }
           </InputSectionCheckBox>
+
+          <InputSectionCheckBoxes
+            id={ `${ formID }-${ FIELD.HASHES.name }` }
+            form={ formID }
+            name={ FIELD.HASHES.name }
+            legend={ FIELD.HASHES.label }
+            checkboxes={ Array.from( supportedHashes.values() ).map(
+              ( hashType ) => {
+                return {
+                  label: hashType,
+                  value: hashType,
+                  isChecked: true,
+                };
+              },
+            ) }
+          />
         </>
       ) }
     </FormClient>
@@ -178,4 +199,4 @@ function FileForm( { id, onSuccess }: IFileProps ) {
 export const getStaticProps = createGetStaticProps( namespace );
 export const getStaticPaths = getStaticExportPaths;
 
-export default QRCodeReaderPage;
+export default FileAnalyzerPage;
