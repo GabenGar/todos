@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { calculateHashes, supportedHashes } from "@repo/core/hashes";
+import {
+  calculateHashes,
+  type ISupportedHash,
+  supportedHashes,
+} from "@repo/core/hashes";
 import type { IProgress } from "@repo/core/progress";
 import { sleep } from "@repo/core/utils";
 import { Overview, OverviewBody, OverviewHeader } from "@repo/ui/articles";
@@ -14,6 +18,7 @@ import { ProgressBar } from "@repo/ui/progress";
 import { StopWatch } from "@repo/ui/timer";
 import { Page } from "#components";
 import { usePageTranslation } from "#hooks";
+import { PagesError } from "#lib/errors";
 import { createGetStaticProps, getStaticExportPaths } from "#server";
 import type { IPageNamespace } from "#translation";
 
@@ -100,6 +105,30 @@ function FileForm( { id, onSuccess }: IFileProps ) {
   async function handleSubmit( event: IFormEvent< IFieldName > ) {
     const elements = event.currentTarget.elements;
     const isProgressShown = elements[ "is-showing-progress" ].checked;
+    const hashElementOrElements = elements.namedItem( "hashes" ) as
+      | RadioNodeList
+      | HTMLInputElement;
+
+    if ( ! hashElementOrElements ) {
+      throw new PagesError(
+        t( ( t ) => t.form.errors[ "at-least-one-hash" ] ),
+      );
+    }
+
+    const selectedHashes = new Set< ISupportedHash >();
+    // the hashing function will reject unknown hashes down the line anyway
+    if ( hashElementOrElements instanceof Element ) {
+      selectedHashes.add( hashElementOrElements.value as ISupportedHash );
+    } else {
+      for ( const element of hashElementOrElements ) {
+        if ( ! element.checked ) {
+          continue;
+        }
+
+        selectedHashes.add( element.value as ISupportedHash );
+      }
+    }
+
     const filesInput = event.currentTarget.elements.file;
     const files = filesInput.files;
 
@@ -114,7 +143,7 @@ function FileForm( { id, onSuccess }: IFileProps ) {
 
     const { hashes } = await calculateHashes(
       file,
-      undefined,
+      selectedHashes,
       ! isProgressShown ? undefined : handleProgress,
     );
     const overview = { file, hashes } satisfies IFileOverview;
@@ -180,6 +209,9 @@ function FileForm( { id, onSuccess }: IFileProps ) {
             form={ formID }
             name={ FIELD.HASHES.name }
             legend={ FIELD.HASHES.label }
+            summary={ t( ( t ) => t.form.hashes.total, {
+              count: supportedHashes.size,
+            } ) }
             checkboxes={ Array.from( supportedHashes.values() ).map(
               ( hashType ) => {
                 return {

@@ -1,12 +1,12 @@
 import clsx from "clsx";
 import { type ReactNode, useState } from "react";
+import { isError, validateError } from "@repo/core/errors";
 import { ButtonSubmit } from "@repo/ui/buttons";
 import { createBlockComponent } from "@repo/ui/meta";
 import { List, ListItem } from "#components/list";
 import { Pre } from "#components/pre";
 import type { IBaseComponentProps } from "#components/types";
 import { useTranslation } from "#hooks";
-import { isError, validateError } from "#lib/errors";
 import { logError } from "#lib/logs";
 import { InputSection } from "./section";
 import type { IFormEvent } from "./types";

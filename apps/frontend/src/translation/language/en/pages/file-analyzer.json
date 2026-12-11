@@ -11,7 +11,11 @@
       "label": "Show progress"
     },
     "hashes": {
-      "label": "Hashes"
+      "label": "Hashes",
+      "total": "Total hashes: {{count}}"
+    },
+    "errors": {
+      "at-least-one-hash": "At least one hash msut be selected."
     }
   }
 }
