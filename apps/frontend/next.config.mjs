@@ -72,7 +72,7 @@ async function createNextConfig( phase ) {
       config.plugins.push( plugin );
 
       return config;
-    }
+    },
   };
 
   return nextConfig;

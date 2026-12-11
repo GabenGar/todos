@@ -43,8 +43,8 @@ export const supportedHashes = new Set( [
   "whirlpool",
 ] ) as ReadonlySet< ISupportedHash >;
 
-export function isSupportedHash(input: unknown): input is ISupportedHash {
-  return supportedHashes.has(input as ISupportedHash)
+export function isSupportedHash( input: unknown ): input is ISupportedHash {
+  return supportedHashes.has( input as ISupportedHash );
 }
 
 export type IHashData< HashType extends ISupportedHash = ISupportedHash > =

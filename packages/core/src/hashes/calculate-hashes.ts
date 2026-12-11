@@ -38,13 +38,13 @@ export async function calculateHashes< HashType extends ISupportedHash >(
     }
   }
 
-  const hashes = {} as IHashData<HashType>;
+  const hashes = {} as IHashData< HashType >;
 
-  for (const hashType of hashTypes ) {
-    const hash = hashers[hashType].digest()
-    hashes[hashType] = hash
+  for ( const hashType of hashTypes ) {
+    const hash = hashers[ hashType ].digest();
+    hashes[ hashType ] = hash;
 
-    hashers[hashType].init()
+    hashers[ hashType ].init();
   }
 
   const result: IResult< HashType > = {
