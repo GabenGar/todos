@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
 import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 import { PWAWebpackPlugin } from "@repo/webpack";
+import packageJSON from "./package.json" with { type: "json" };
 
 const projectDir = process.cwd();
 nextEnv.loadEnvConfig( projectDir );
@@ -15,6 +16,8 @@ nextEnv.loadEnvConfig( projectDir );
  * @returns {Promise<import('next').NextConfig>}
  */
 async function createNextConfig( phase ) {
+  process.env.NEXT_PUBLIC_SITE_VERSION = packageJSON.version;
+
   if ( phase === PHASE_PRODUCTION_BUILD ) {
     const __dirname = path.dirname( fileURLToPath( import.meta.url ) );
     const devOutputPath = path.join( __dirname, "public" );

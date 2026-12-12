@@ -1,4 +1,5 @@
 export { InputSectionCheckBox } from "./checkbox";
+export { InputSectionCheckBoxes } from "./checkboxes";
 export { InputSectionDatetime } from "./datetime/datetime";
 export { InputSectionFile } from "./file";
 export { InputSectionInteger } from "./number/integer";

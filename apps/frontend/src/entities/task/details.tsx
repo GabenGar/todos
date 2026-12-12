@@ -1,5 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { isError } from "@repo/core/errors";
 import { DateTimeView } from "@repo/ui/dates";
 import { createBlockComponent } from "@repo/ui/meta";
 import { DescriptionList, DescriptionSection, Loading } from "#components";
@@ -17,7 +18,6 @@ import {
 } from "#components/overview";
 import type { ILocalizableProps } from "#components/types";
 import { useTranslation } from "#hooks";
-import { isError } from "#lib/errors";
 import { logError } from "#lib/logs";
 import type { INanoidID } from "#lib/strings";
 import { createPlacePageURL, createTaskEditPageURL } from "#lib/urls";

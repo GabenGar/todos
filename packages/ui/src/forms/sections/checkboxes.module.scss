@@ -1,0 +1,7 @@
+@use "@repo/ui/styles/sass/variables" as *;
+
+.list {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: $size-small;
+}

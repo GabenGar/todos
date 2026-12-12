@@ -6,7 +6,7 @@ import styles from "./item.module.scss";
 
 interface IProps extends IBaseComponentPropsWithChildren< "li" > {}
 
-export const ListItem = createBlockComponent( styles, Component );
+export const ListItem = createBlockComponent( styles.block, Component );
 
 function Component( props: IProps ) {
   return <li { ...props } />;

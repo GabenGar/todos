@@ -4,7 +4,7 @@ import { DescriptionList, DescriptionSection } from "@repo/ui/description-list";
 import { GlobalNavigation } from "#components";
 import { Link } from "#components/link";
 import { List, ListItem } from "#components/list";
-import { REPOSITORY_URL } from "#environment";
+import { REPOSITORY_URL, SITE_VERSION } from "#environment";
 import { ClientProvider, useServiceWorker } from "#hooks";
 import type { ILocale } from "#translation";
 //
@@ -40,6 +40,17 @@ export function MainLayout( { children }: IProps ) {
 
       <footer className={ styles.footer }>
         <List className={ styles.list }>
+          <ListItem>
+            <DescriptionList>
+              <DescriptionSection
+                dKey={ t( ( t ) => t.layout[ "site-version" ] ) }
+                dValue={ SITE_VERSION }
+                isHorizontal
+                isValuePreformatted
+              />
+            </DescriptionList>
+          </ListItem>
+
           <ListItem>
             <Link href={ REPOSITORY_URL }>
               { t( ( $ ) => $.layout.source_code ) }

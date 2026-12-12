@@ -34,11 +34,11 @@
     },
     "#translation/*": {
       "types": "./src/translation/language/*",
-      "default": "./src/translation/language/*"
+      "default": "./dist/translation/language/*"
     },
     "#*": {
       "types": "./src/*/index.ts",
-      "default": "./src/*/index.js"
+      "default": "./dist/*/index.js"
     }
   },
   "dependencies": {

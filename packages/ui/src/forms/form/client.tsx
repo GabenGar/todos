@@ -26,7 +26,7 @@ export interface IFormClientProps< InputName extends string = string >
     | false
     | ( ( formID: string, isSubmitting: boolean ) => ReactNode );
   isResetOnSuccess?: boolean;
-  progressElement?: () => ReactNode;
+  progressElement?: ( progressID: string, formState: IFormState ) => ReactNode;
 }
 
 type IFormState =
@@ -133,26 +133,24 @@ function Component< InputName extends string >( {
 
             <InputSection>
               { progressElement ? (
-                progressElement()
+                progressElement( progressID, formState )
               ) : (
                 <ProgressBar
                   id={ progressID }
                   current={ isInitializing || isSubmitting ? undefined : 0 }
                   total={ 1 }
                 >
-                  <span className={ styles.progress }>
-                    <span>
-                      { t( ( t ) => t.form.state[ formState.status ] ) }
-                    </span>
-                    { isInitializing ? (
-                      0
-                    ) : (
-                      <StopWatch
-                        startTime={ formState.startTime }
-                        endTime={ ! isReady ? undefined : formState.endTime }
-                      />
-                    ) }
+                  <span>
+                    { t( ( t ) => t.form.state[ formState.status ] ) }
                   </span>
+                  { isInitializing ? (
+                    0
+                  ) : (
+                    <StopWatch
+                      startTime={ formState.startTime }
+                      endTime={ ! isReady ? undefined : formState.endTime }
+                    />
+                  ) }
                 </ProgressBar>
               ) }
             </InputSection>
