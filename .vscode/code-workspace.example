@@ -5,8 +5,8 @@
       "path": "."
     },
     {
-      "name": "frontend",
-      "path": "apps/frontend"
+      "name": "pages",
+      "path": "apps/pages"
     },
     {
       "name": "blog",

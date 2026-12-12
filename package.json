@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "build": "turbo run build",
-    "build-frontend": "turbo run frontend#build",
+    "build-pages": "turbo run pages#build",
     "build-blog": "turbo run blog#build",
     "build-extension": "turbo run \"link-overwatch\"#build",
     "build-spooder": "turbo run spooder#build",
@@ -37,7 +37,7 @@
     "format": "turbo run format",
     "check": "turbo run check",
     "dev": "turbo run dev",
-    "dev-pages": "turbo run frontend#dev",
+    "dev-pages": "turbo run pages#dev",
     "dev-blog": "turbo run blog#dev",
     "dev-extension": "turbo run \"link-overwatch\"#dev",
     "dev-spooder": "turbo run spooder#dev",

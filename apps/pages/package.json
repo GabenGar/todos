@@ -1,7 +1,7 @@
 {
-  "name": "frontend",
+  "name": "pages",
   "version": "0.41.0",
-  "description": "NextJS frontend for todo list.",
+  "description": "Static pages built with NextJS.",
   "private": true,
   "engines": {
     "node": ">=26.15.0"
