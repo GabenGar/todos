@@ -45,7 +45,7 @@ async function runGenerators( entries: Dirent[] ): Promise< IOutputMap > {
     const generatorName = entry.name;
     console.debug( `Running generator "${ generatorName }"...` );
 
-    const testModulePath = path.join( entry.path, entry.name );
+    const testModulePath = path.join( entry.parentPath, entry.name );
     const generatorFilePath = pathToFileURL(
       path.join( testModulePath, compiledGeneratorFilename ),
     ).toString();

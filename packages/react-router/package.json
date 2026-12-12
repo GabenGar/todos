@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "engines": {
-    "node": ">=22.23.3"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "lint": "biome lint",
@@ -33,7 +33,7 @@
     "@biomejs/biome": "2.6.7",
     "@react-router/dev": "8.5.1",
     "@repo/biome-config": "*",
-    "@types/node": "^22.20.4",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "sass": "1.108.2",

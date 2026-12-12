@@ -1,6 +1,6 @@
 export interface IArrayItems
-  extends Array<{
+  extends Array< {
     id: number;
     title: string;
     description?: string;
-  }> {}
+  } > {}

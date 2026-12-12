@@ -1,1 +1,1 @@
-export interface IObject extends Record<string, unknown> {}
+export interface IObject extends Record< string, unknown > {}

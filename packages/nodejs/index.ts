@@ -6,26 +6,26 @@ const options: ParseArgsConfig = {
   strict: true,
   allowPositionals: true,
 };
-const { positionals } = parseArgs(options);
+const { positionals } = parseArgs( options );
 
-if (positionals.length !== 2) {
+if ( positionals.length !== 2 ) {
   throw new Error(
-    `Provided ${positionals.length} arguments while only 2 allowed.`,
+    `Provided ${ positionals.length } arguments while only 2 allowed.`,
   );
 }
 
-const inputFolder = positionals.at(0)?.trim();
+const inputFolder = positionals.at( 0 )?.trim();
 
-if (!inputFolder) {
-  throw new Error("No input folder was provided.");
+if ( ! inputFolder ) {
+  throw new Error( "No input folder was provided." );
 }
 
-const outputFolder = positionals.at(1)?.trim();
+const outputFolder = positionals.at( 1 )?.trim();
 
-if (!outputFolder) {
-  throw new Error("No output folder was provided.");
+if ( ! outputFolder ) {
+  throw new Error( "No output folder was provided." );
 }
 
-const resolvedInputFolder = path.resolve(inputFolder);
-const resolvedOutputFolder = path.resolve(outputFolder);
-await runCodegen(resolvedInputFolder, resolvedOutputFolder);
+const resolvedInputFolder = path.resolve( inputFolder );
+const resolvedOutputFolder = path.resolve( outputFolder );
+await runCodegen( resolvedInputFolder, resolvedOutputFolder );

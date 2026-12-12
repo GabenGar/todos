@@ -6,7 +6,7 @@
     "NextJS"
   ],
   "engines": {
-    "node": ">=22.23.3"
+    "node": ">=26.15.0"
   },
   "private": true,
   "author": "GabenGar",
@@ -50,11 +50,11 @@
     "@biomejs/biome": "2.6.7",
     "turbo": "2.11.11"
   },
-  "packageManager": "npm@11.10.1",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": "11.10.1"
+      "version": "12.2.3"
     }
   }
 }

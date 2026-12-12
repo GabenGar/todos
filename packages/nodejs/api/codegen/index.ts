@@ -1,5 +1,5 @@
 export {
-  runCodegen,
   type IGeneratedNestedModule,
   type IModuleInfo,
+  runCodegen,
 } from "#codegen";

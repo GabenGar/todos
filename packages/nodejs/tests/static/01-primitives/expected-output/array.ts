@@ -1,1 +1,1 @@
-export interface IArray extends Array<unknown> {}
+export interface IArray extends Array< unknown > {}

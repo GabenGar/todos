@@ -1,4 +1,4 @@
-import { NEWLINE, createMultiLineString } from "#strings";
+import { createMultiLineString, NEWLINE } from "#strings";
 
 export function createJSDoc( ...inputLines: ( string | undefined )[] ): string {
   const jsDocLines = inputLines.reduce< string[] >(

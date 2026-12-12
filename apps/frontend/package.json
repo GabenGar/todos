@@ -4,7 +4,7 @@
   "description": "NextJS frontend for todo list.",
   "private": true,
   "engines": {
-    "node": ">=22.23.3"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "build-pages": "next build --webpack",
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
     "@repo/biome-config": "*",
-    "@types/node": "^22.20.4",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@types/stringify-object": "^4.0.5",

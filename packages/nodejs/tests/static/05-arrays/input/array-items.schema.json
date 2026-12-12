@@ -5,7 +5,7 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "title"],
+    "required": [ "id", "title" ],
     "properties": {
       "id": {
         "type": "integer"
