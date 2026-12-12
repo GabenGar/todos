@@ -46,7 +46,7 @@ async function collectSchemas( inputFolder: string ): Promise< ISchemaMap > {
       continue;
     }
 
-    const filePath = path.join( entry.path, entry.name );
+    const filePath = path.join( entry.parentPath, entry.name );
     const fileContent = await fs.readFile( filePath, { encoding: "utf8" } );
     const schema: IJSONSchemaDocument = JSON.parse( fileContent );
     const schemaPath = path.relative( inputFolder, filePath );

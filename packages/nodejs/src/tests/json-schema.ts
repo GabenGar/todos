@@ -66,7 +66,7 @@ export async function generateJSONSchemaTests(
   };
 
   for await ( const dirent of inputs ) {
-    const filePath = path.join( dirent.path, dirent.name );
+    const filePath = path.join( dirent.parentPath, dirent.name );
     const content = await fs.readFile( filePath, { encoding: "utf8" } );
     const schema: unknown = JSON.parse( content );
 

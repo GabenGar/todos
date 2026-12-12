@@ -21,7 +21,7 @@ export async function validateOutputs( folderPath: string ) {
 }
 
 async function compareOutputs( testEntry: Dirent ) {
-  const testEntryPath = path.join( testEntry.path, testEntry.name );
+  const testEntryPath = path.join( testEntry.parentPath, testEntry.name );
   const expectedOutputFolderPath = path.join(
     testEntryPath,
     expectedOutputFolderName,
@@ -37,7 +37,7 @@ async function compareOutputs( testEntry: Dirent ) {
       continue;
     }
 
-    const entryPath = path.join( entry.path, entry.name );
+    const entryPath = path.join( entry.parentPath, entry.name );
     const relativepath = path.relative( expectedOutputFolderPath, entryPath );
     const outputPath = path.join(
       testEntryPath,
