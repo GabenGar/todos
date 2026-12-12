@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
 import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 import { PWAWebpackPlugin } from "@repo/webpack";
+import packageJSON from "./package.json" with { type: "json" };
 
 const projectDir = process.cwd();
 nextEnv.loadEnvConfig( projectDir );
