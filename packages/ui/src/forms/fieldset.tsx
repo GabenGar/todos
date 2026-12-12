@@ -4,6 +4,9 @@ import {
   createBlockComponent,
   type IBaseComponentPropsWithChildren,
 } from "#meta";
+// 
+
+import styles from "./fieldset.module.scss"
 
 export interface IFieldsetProps
   extends IBaseComponentPropsWithChildren< "fieldset" > {
@@ -23,7 +26,7 @@ function Component( {
 }: IFieldsetProps ) {
   return (
     <fieldset { ...props }>
-      <legend>{ legend }</legend>
+      <legend className={styles.legend}>{ legend }</legend>
 
       { ! summary ? (
         children
