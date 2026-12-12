@@ -6,6 +6,11 @@
   justify-content: center;
 }
 
+.progress {
+  // chrome hardcodes the width to 10em
+  width: 100%
+}
+
 .label {
   display: flex;
   flex-flow: row nowrap;
