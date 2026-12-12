@@ -12,7 +12,7 @@ if ( ! SITE_TITLE ) {
   throw new Error( `"SITE_TITLE" is not set.` );
 }
 
-export const SITE_VERSION = process.env.NEXT_PUBLIC_SITE_VERSION
+export const SITE_VERSION = process.env.NEXT_PUBLIC_SITE_VERSION;
 
 // biome-ignore lint/style/noNonNullAssertion: blah
 export const REPOSITORY_URL = process.env.NEXT_PUBLIC_REPOSITORY_URL!;
