@@ -5,7 +5,7 @@
     {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lorem"],
+      "required": [ "lorem" ],
       "properties": { "lorem": { "const": "ipsum" } }
     },
     {

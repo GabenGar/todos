@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { transformSchemaDocumentToModule } from "./document.js";
 import {
-  type IJSONSchemaDocument,
   defaultJSONSchemaFileExtension,
+  type IJSONSchemaDocument,
 } from "./types.js";
 
 /**

@@ -3,7 +3,7 @@
   "title": "InternalRef",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id"],
+  "required": [ "id" ],
   "properties": {
     "id": {
       "$ref": "#/$defs/id"

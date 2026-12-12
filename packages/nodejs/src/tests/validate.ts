@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type Dirent, createReadStream } from "node:fs";
+import { createReadStream, type Dirent } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { expectedOutputFolderName, outputFolderName } from "./types.js";

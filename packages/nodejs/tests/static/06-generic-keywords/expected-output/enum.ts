@@ -6,4 +6,4 @@ export type IEnum =
   | 567
   | "enum"
   | { lorem: "ipsum" }
-  | ["enum", "lorem", "ipsum"];
+  | [ "enum", "lorem", "ipsum" ];

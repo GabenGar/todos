@@ -2,12 +2,12 @@
   "$id": "/nested-object",
   "title": "NestedObject",
   "type": "object",
-  "required": ["id"],
+  "required": [ "id" ],
   "properties": {
     "id": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "value"],
+      "required": [ "type", "value" ],
       "properties": {
         "type": {
           "type": "string"

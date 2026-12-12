@@ -6,4 +6,4 @@
 2. Run generators.
 3. Save outputs.
 4. Format everything.
-4. Compare outputs to expected outputs.
+5. Compare outputs to expected outputs.

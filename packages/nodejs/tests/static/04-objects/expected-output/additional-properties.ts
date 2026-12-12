@@ -1,1 +1,1 @@
-export interface IAdditionalProperties extends Record<string, unknown> {}
+export interface IAdditionalProperties extends Record< string, unknown > {}

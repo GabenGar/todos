@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  codeMessage,
   type IGeneratedNestedModule,
   type IModuleInfo,
-  codeMessage,
   indexFileName,
 } from "./types.js";
 

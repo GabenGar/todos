@@ -1,6 +1,6 @@
 import AJV, {
-  type ValidateFunction,
   type DefinedError,
+  type ValidateFunction,
 } from "ajv/dist/2020.js";
 import { createMultiLineString } from "#strings";
 import {

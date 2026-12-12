@@ -1,4 +1,4 @@
-import { NEWLINE, createMultiLineString } from "#strings";
+import { createMultiLineString, NEWLINE } from "#strings";
 import { createSymbolJSDoc } from "./jsdoc.js";
 import { collectDocumentRefs, createRefMapping } from "./refs.js";
 import { toTypeBody } from "./transform-schema.js";

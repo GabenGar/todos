@@ -1,4 +1,4 @@
-export interface INestedObject extends Record<string, unknown> {
+export interface INestedObject extends Record< string, unknown > {
   id: {
     type: string;
     value: string;

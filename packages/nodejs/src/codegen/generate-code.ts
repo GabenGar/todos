@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { generateNestedCode } from "./generate-nested-code.js";
 import {
+  codeMessage,
   type IGeneratorMap,
   type IModuleInfo,
-  codeMessage,
   indexFileName,
 } from "./types.js";
 

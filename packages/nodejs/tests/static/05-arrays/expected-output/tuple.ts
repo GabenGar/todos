@@ -4,6 +4,6 @@ export type ITuple = [
   number,
   number,
   string,
-  Record<string, unknown>,
-  Array<unknown>,
+  Record< string, unknown >,
+  Array< unknown >,
 ];
