@@ -2,6 +2,7 @@
   "layout": {
     "description": "Организовывайте задачи в браузере",
     "source_code": "Исходный код",
+    "site-version": "Версия сайта",
     "service_worker": {
       "Service Worker": "Сервис-воркер",
       "status": {

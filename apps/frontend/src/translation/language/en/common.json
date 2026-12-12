@@ -2,6 +2,7 @@
   "layout": {
     "description": "Manage tasks in browser",
     "source_code": "Source Code",
+    "site-version": "Site version",
     "service_worker": {
       "Service Worker": "Service Worker",
       "status": {
