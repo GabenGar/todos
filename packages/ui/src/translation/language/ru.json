@@ -66,9 +66,6 @@
       "file": {
         "label": "Файл"
       },
-      "show-progress": {
-        "label": "Показывать прогресс"
-      },
       "hashes": {
         "label": "Хеши",
         "total": "Общее количество: {{count}}"

@@ -68,9 +68,6 @@
         "file": {
           "label": "File"
         },
-        "show-progress": {
-          "label": "Show progress"
-        },
         "hashes": {
           "label": "Hashes",
           "total": "Total hashes: {{count}}"

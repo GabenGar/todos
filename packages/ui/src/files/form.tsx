@@ -9,7 +9,6 @@ import { sleep } from "@repo/core/utils";
 import type { IFileOverview } from "@repo/ui/files";
 import { FormClient, type IFormEvent } from "@repo/ui/forms";
 import {
-  InputSectionCheckBox,
   InputSectionCheckBoxes,
   InputSectionFile,
 } from "@repo/ui/forms/sections";
@@ -31,12 +30,6 @@ export function FileForm( { id, onSuccess }: IFileFormProps ) {
       name: "file",
       label: t( ( t ) => t.file[ "analyze-form" ].fields.file.label ),
     },
-    SHOW_PROGRESS: {
-      name: "is-showing-progress",
-      label: t(
-        ( t ) => t.file[ "analyze-form" ].fields[ "show-progress" ].label,
-      ),
-    },
     HASHES: {
       name: "hashes",
       label: t( ( t ) => t.file[ "analyze-form" ].fields[ "hashes" ].label ),
@@ -45,14 +38,9 @@ export function FileForm( { id, onSuccess }: IFileFormProps ) {
   type IFieldName = ( typeof FIELD )[ keyof typeof FIELD ][ "name" ];
 
   async function handleProgress( current: number, total: number ) {
-    if ( ! progress ) {
-      changeProgress( { current, total } );
-      await sleep();
-      return;
-    }
-
     changeProgress( ( oldProgress ) => {
       if ( ! oldProgress ) {
+
         return { current, total };
       }
 
@@ -66,16 +54,17 @@ export function FileForm( { id, onSuccess }: IFileFormProps ) {
       const incrementThreshold = 0.1;
 
       if ( increment < incrementThreshold ) {
+        
         return { current, total };
       }
 
       return oldProgress;
     } );
+    await sleep()
   }
 
   async function handleSubmit( event: IFormEvent< IFieldName > ) {
     const elements = event.currentTarget.elements;
-    const isProgressShown = elements[ "is-showing-progress" ].checked;
     const hashElementOrElements = elements.namedItem( "hashes" ) as
       | RadioNodeList
       | HTMLInputElement;
@@ -110,12 +99,12 @@ export function FileForm( { id, onSuccess }: IFileFormProps ) {
     // biome-ignore lint/style/noNonNullAssertion: blah
     const file = files.item( 0 )!;
 
-    isProgressShown && changeProgress( { current: 0, total: file.size } );
+    changeProgress( { current: 0, total: file.size } );
 
     const { hashes } = await calculateHashes(
       file,
       selectedHashes,
-      ! isProgressShown ? undefined : handleProgress,
+      handleProgress,
     );
     const overview = { file, hashes } satisfies IFileOverview;
 
@@ -167,15 +156,6 @@ export function FileForm( { id, onSuccess }: IFileFormProps ) {
             multiple={ false }
             required
           />
-
-          <InputSectionCheckBox
-            id={ `${ formID }-${ FIELD.SHOW_PROGRESS.name }` }
-            form={ formID }
-            name={ FIELD.SHOW_PROGRESS.name }
-            defaultChecked
-          >
-            { FIELD.SHOW_PROGRESS.label }
-          </InputSectionCheckBox>
 
           <InputSectionCheckBoxes
             id={ `${ formID }-${ FIELD.HASHES.name }` }
