@@ -28,12 +28,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        # uncomment if using the repo as a submodule
+        # with:
+        #   submodules: "recursive"
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "26"
           cache: npm
+          # uncomment if using the repo as a submodule
+          # cache-dependency-path: "<submodule_path>/package-lock.json"
+
+      - name: Update global npm installation
+        run: "npm install --global npm@12.2.3"
 
       - name: Setup Pages
         id: setup_pages
@@ -49,9 +57,14 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Install dependencies
+        # uncomment if using the repo as a submodule
+        # working-directory: "<submodule_path>"
         run: npm ci
+        
 
       - name: Build pages
+        # uncomment if using the repo as a submodule
+        # working-directory: "<submodule_path>"
         run: npm run build-frontend
         env:
           NEXT_PUBLIC_SITE_BASE_URL: ${{ steps.setup_pages.outputs.base_path }}
