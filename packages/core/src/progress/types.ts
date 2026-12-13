@@ -4,5 +4,5 @@ export interface IProgress {
 }
 
 export interface IProgressFunction {
-  ( current: number, total: number ): Promise< void >;
+  ( current: number, total: number ): Promise<void>;
 }

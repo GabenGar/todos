@@ -59,7 +59,21 @@
     "type": "Тип",
     "size": "Размер",
     "last-modified": "Дата последнего изменения",
-    "hashes": "Хеши"
+    "hashes": "Хеши",
+    "analyze-form": {
+      "submit": "Анализировать",
+      "submitting": "Анализируем...",
+      "file": {
+        "label": "Файл"
+      },
+      "hashes": {
+        "label": "Хеши",
+        "total": "Общее количество: {{count}}"
+      }
+    },
+    "errors": {
+      "at-least-one-hash": "Минимум один хеш должен быть выбран."
+    }
   },
   "loading": {
     "loading": "Загружаем..."

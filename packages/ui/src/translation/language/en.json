@@ -60,7 +60,23 @@
     "type": "Type",
     "size": "Size",
     "last-modified": "Last modification date",
-    "hashes": "Hashes"
+    "hashes": "Hashes",
+    "analyze-form": {
+      "submit": "Analyze",
+      "submitting": "Analyzing...",
+      "fields": {
+        "file": {
+          "label": "File"
+        },
+        "hashes": {
+          "label": "Hashes",
+          "total": "Total hashes: {{count}}"
+        }
+      },
+      "errors": {
+        "at-least-one-hash": "At least one hash must be selected."
+      }
+    }
   },
   "loading": {
     "loading": "Loading..."
