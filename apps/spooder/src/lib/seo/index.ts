@@ -7,6 +7,8 @@ export {
   openGraphMetaNames,
 } from "./opengraph";
 export {
+  IHTTPEquiv,
+  IHTTPEquivTag,
   IMetaTag,
   IOpenGraph,
   IOpenGraphMetaTag,

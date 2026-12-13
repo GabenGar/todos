@@ -9,6 +9,7 @@ import {
   type IUnknownMetaTag,
   isOpenGraphElement,
 } from "#lib/seo";
+import { collectHTTPEquivElement, isHTTPEquivElement } from "./http-equiv";
 import { collectJSONLD } from "./json-ld/json-ld";
 import { collectTwitterElement, isTwitterElement } from "./twitter";
 
@@ -42,6 +43,7 @@ export async function collectSEO(): Promise< IResult > {
     viewport,
     openGraph,
     twitter,
+    httpEquiv,
   } = collectKnownMetaTags( known );
   const jsonLD = collectJSONLD();
 
@@ -110,6 +112,10 @@ export async function collectSEO(): Promise< IResult > {
 
   if ( viewport ) {
     seo.viewport = viewport;
+  }
+
+  if ( httpEquiv ) {
+    seo.httpEquiv = httpEquiv;
   }
 
   if ( openGraph ) {
@@ -295,19 +301,28 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
   const openGraphPrefix = collectOpenGraphPrefix();
   const openGraph: Required< ISEO >[ "openGraph" ] = {};
   const twitter: Required< ISEO >[ "twitter" ] = {};
+  const httpEquiv: Required< ISEO >[ "httpEquiv" ] = {};
 
   if ( openGraphPrefix ) {
     openGraph.prefix = openGraphPrefix;
   }
 
   for ( const element of elements ) {
+    if ( isHTTPEquivElement( element ) ) {
+      collectHTTPEquivElement( httpEquiv, element );
+
+      continue;
+    }
+
     if ( isOpenGraphElement( element ) ) {
       collectOpenGraphElement( openGraph, element );
+
       continue;
     }
 
     if ( isTwitterElement( element ) ) {
       collectTwitterElement( twitter, element );
+
       continue;
     }
 
@@ -337,15 +352,21 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
 
     if ( ! oldMeta ) {
       result[ lookupKey ] = metaTag;
+
       continue;
     }
 
     if ( Array.isArray( oldMeta ) ) {
       oldMeta.push( metaTag );
+
       continue;
     }
 
     result[ lookupKey ] = [ oldMeta, metaTag ];
+  }
+
+  if ( Object.keys( httpEquiv ).length !== 0 ) {
+    result.httpEquiv = httpEquiv;
   }
 
   if ( Object.keys( openGraph ).length !== 0 ) {
@@ -361,7 +382,7 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
 
 function normalizeLookupKey(
   name: ISupportedName,
-): Exclude< ISEOKey, "openGraph" | "twitter" | "jsonLD" > {
+): Exclude< ISEOKey, "openGraph" | "twitter" | "jsonLD" | "httpEquiv" > {
   switch ( name ) {
     case "application-name": {
       return "applicationName";

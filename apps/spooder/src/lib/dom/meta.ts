@@ -19,7 +19,10 @@ export function selectMetaElements(): IResult {
       continue;
     }
 
-    if ( element.hasAttribute( "charset" ) ) {
+    if (
+      element.hasAttribute( "charset" ) ||
+      element.hasAttribute( "http-equiv" )
+    ) {
       known.push( element );
       continue;
     }

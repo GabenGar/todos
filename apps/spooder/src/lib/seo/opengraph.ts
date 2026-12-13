@@ -45,7 +45,7 @@ const openGraphAttributes = new Set( [
 export function collectOpenGraphElement(
   openGraph: IOpenGraph,
   element: HTMLMetaElement,
-) {
+): void {
   const name = element.getAttribute( "name" ) ?? undefined;
   const property = element.getAttribute( "property" ) ?? undefined;
   const content = element.getAttribute( "content" ) ?? undefined;
@@ -123,18 +123,22 @@ export function collectOpenGraphElement(
           openGraph.image.url = content;
           break;
         }
+
         case "og:image:type": {
           openGraph.image.type = content;
           break;
         }
+
         case "og:image:width": {
           openGraph.image.width = content;
           break;
         }
+
         case "og:image:height": {
           openGraph.image.height = content;
           break;
         }
+        
         case "og:image:alt": {
           openGraph.image.alt = content;
           break;

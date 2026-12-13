@@ -24,7 +24,7 @@ export function isTwitterMetaName( input: unknown ): input is ITwitterMetaName {
   return twitterMetaNames.has( input as ITwitterMetaName );
 }
 
-export function isTwitterElement( element: HTMLMetaElement ) {
+export function isTwitterElement( element: HTMLMetaElement ): boolean {
   const name = element.getAttribute( "name" );
 
   if ( name?.startsWith( "twitter:" ) ) {

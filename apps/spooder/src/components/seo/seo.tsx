@@ -9,6 +9,7 @@ import { MetaTagView } from "./meta";
 import { OpenGraphView } from "./opengraph";
 import { TwitterOverview } from "./twitter";
 import { UnknownMetaTagView } from "./unknown-meta";
+import { HTTPEquivView } from "./http-equiv";
 
 interface ISEOViewProps {
   seo: ISEO;
@@ -39,6 +40,7 @@ export function SEOView( { seo }: ISEOViewProps ) {
     twitter,
     jsonLD,
     invalidMetaTags,
+    httpEquiv,
   } = seo;
 
   return (
@@ -195,6 +197,18 @@ export function SEOView( { seo }: ISEOViewProps ) {
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "referrer" ] ) }
           dValue={ <MetaTagView metaTag={ referrer } /> }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! httpEquiv ? undefined : (
+        <DescriptionSection
+          dKey={ t( ( t ) => t.seo[ "http-equiv" ] ) }
+          dValue={
+            <Details summary={ Object.keys( httpEquiv ).length }>
+              <HTTPEquivView httpEquiv={ httpEquiv } />
+            </Details>
+          }
           isKeyPreformatted
         />
       ) }

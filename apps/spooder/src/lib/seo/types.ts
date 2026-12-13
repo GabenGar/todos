@@ -1,4 +1,5 @@
 import type { IElementType, IMaybe, IOneOrMany } from "@repo/ui/types";
+import type { IKnownHTTPEquivName } from "./http-equiv";
 import type { IJSONLDMeta } from "./json-ld/types";
 import type { IKnownMetaName } from "./known-meta-names";
 
@@ -31,6 +32,7 @@ export interface ISEO {
   openGraph?: IOpenGraph;
   twitter?: ITwitterTags;
   jsonLD?: IJSONLDMeta;
+  httpEquiv?: IHTTPEquiv;
   unknownMetaTags: IUnknownMetaTag[];
   invalidMetaTags: IInvalidMetaTag[];
 }
@@ -68,6 +70,17 @@ export interface ITwitterTags {
   creator?: string;
   card?: string;
   unknownTags?: ITwitterMetaTag[];
+}
+
+export interface IHTTPEquiv {
+  known?: IHTTPEquivTag[]
+  unknown?: IHTTPEquivTag[]
+}
+
+export interface IHTTPEquivTag {
+  httpEquiv?: string;
+  content?: string;
+  unknownAttributes?: Map< string, IMaybe< IOneOrMany< string > > >;
 }
 
 export interface IMetaTag {
