@@ -15,58 +15,77 @@ interface IMetaTagProps {
 
 export function TwitterOverview( { twitter }: IProps ) {
   const { t } = useTranslation();
-  const { site, title, description, image, creator, card, unknownTags } =
-    twitter;
+  const {
+    site,
+    title,
+    description,
+    image,
+    creator,
+    card,
+    url,
+    domain,
+    unknownTags,
+  } = twitter;
 
   return (
     <DescriptionList>
       <SiteSection site={ site } />
 
-      { ! title ? undefined : (
-        <DescriptionSection
-          dKey={ t( ( t ) => t.seo[ "twitter-overview" ].title ) }
-          dValue={ title }
-          isKeyPreformatted
-          isValuePreformatted
-        />
-      ) }
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].title ) }
+        dValue={ title }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
 
-      { ! description ? undefined : (
-        <DescriptionSection
-          dKey={ t( ( t ) => t.seo[ "twitter-overview" ].description ) }
-          dValue={ description }
-          isKeyPreformatted
-          isValuePreformatted
-        />
-      ) }
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].description ) }
+        dValue={ description }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
 
       <ImageSection image={ image } />
 
-      { ! creator ? undefined : (
-        <DescriptionSection
-          dKey={ t( ( t ) => t.seo[ "twitter-overview" ].creator ) }
-          dValue={ creator }
-          isKeyPreformatted
-          isValuePreformatted
-        />
-      ) }
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].creator ) }
+        dValue={ creator }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
 
-      { ! card ? undefined : (
-        <DescriptionSection
-          dKey={ t( ( t ) => t.seo[ "twitter-overview" ].card ) }
-          dValue={ card }
-          isKeyPreformatted
-          isValuePreformatted
-        />
-      ) }
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].card ) }
+        dValue={ card }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].domain ) }
+        dValue={ domain }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "twitter-overview" ].url ) }
+        dValue={ url }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
 
       { ! unknownTags ? undefined : (
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "opengraph-overview" ][ "unknown-tags" ] ) }
           dValue={
-            <Details
-              summary={ <Preformatted>{ unknownTags.length }</Preformatted> }
-            >
+            <Details summary={ unknownTags.length } isSummaryPreformatted>
               <List isOrdered>
                 { unknownTags.map( ( tag, index ) => (
                   <MetaTag key={ index } tag={ tag } />

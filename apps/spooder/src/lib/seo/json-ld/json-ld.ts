@@ -77,9 +77,7 @@ function isValidJSONLD( input: unknown ): input is IValidJSONLD {
     isObject( input ) &&
     ! Array.isArray( input ) &&
     "@context" in input &&
-    typeof input[ "@context" ] === "string" &&
-    "@type" in input &&
-    typeof input[ "@type" ] === "string"
+    typeof input[ "@context" ] === "string"
   );
 }
 

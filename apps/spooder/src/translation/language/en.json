@@ -69,12 +69,12 @@
         "alt": "Alt (\"og:image:alt\")"
       },
       "article-overview": {
-        "section": "Section",
-        "author": "Author",
-        "published-time": "Publication date",
-        "modified-time": "Last modification date",
-        "expiration-time": "Expiration date",
-        "tags": "Tags"
+        "section": "Section (\"article:section\")",
+        "author": "Author (\"article:author\")",
+        "published-time": "Publication date (\"article:published_time\")",
+        "modified-time": "Last modification date (\"article:modified_time\")",
+        "expiration-time": "Expiration date (\"article:expiration_time\")",
+        "tags": "Tags (\"article:\")"
       }
     },
     "twitter-overview": {
@@ -84,6 +84,8 @@
       "image": "Image (\"twitter:image\")",
       "card": "Card (\"twitter:card\")",
       "creator": "Creator (\"twitter:creator\")",
+      "domain": "Domain (\"twitter:domain\")",
+      "url": "URL (\"twitter:url\")",
       "site-overview": {
         "id": "ID (\"twitter:site:id\")"
       },

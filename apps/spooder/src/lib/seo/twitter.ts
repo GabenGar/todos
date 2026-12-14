@@ -16,6 +16,7 @@ export const twitterMetaNames = new Set( [
   "twitter:image:alt",
   "twitter:card",
   "twitter:url",
+  "twitter:domain",
 ] as const );
 
 type ITwitterMetaName = IElementType< typeof twitterMetaNames >;
@@ -132,6 +133,15 @@ export function collectTwitterElement(
         }
       }
       break;
+    }
+
+    case "twitter:url": {
+      twitter.url = content;
+      break;
+    }
+
+    case "twitter:domain": {
+      twitter.domain = content;
     }
 
     default: {

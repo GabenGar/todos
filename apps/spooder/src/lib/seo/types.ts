@@ -78,6 +78,8 @@ export interface ITwitterTags {
   };
   creator?: string;
   card?: string;
+  url?: string
+  domain?:string
   
   unknownTags?: ITwitterMetaTag[];
 }

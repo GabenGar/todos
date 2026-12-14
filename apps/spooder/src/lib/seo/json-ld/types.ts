@@ -40,8 +40,9 @@ export type IKnownJSONLD =
 
 export interface IValidJSONLD {
   "@context": string;
-  "@type": string;
+  "@type"?: string;
   "@id"?: string;
+  "@graph"?: IValidJSONLD[]
 }
 
 export function isKnownJSONLDType( input: unknown ): input is IKnownJSONLDType {
@@ -52,6 +53,7 @@ export const baseKnownKeys = new Set< keyof IValidJSONLD >( [
   "@context",
   "@type",
   "@id",
+  "@graph"
 ] );
 
 export interface IJSONLDMeta {
