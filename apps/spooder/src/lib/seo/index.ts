@@ -11,6 +11,7 @@ export {
   IHTTPEquivTag,
   IMetaTag,
   IOpenGraph,
+  IOpenGraphArticle,
   IOpenGraphMetaTag,
   ISEO,
   ITwitterMetaTag,

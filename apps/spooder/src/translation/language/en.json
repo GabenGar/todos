@@ -54,6 +54,8 @@
       "locale": "Locale (\"og:locale\")",
       "alternate-locales": "Alternate locales (\"og:locale:alternate\")",
       "type": "Type (\"og:type\")",
+      "article": "Article",
+      "article-keys": "Keys: {{ count }}",
       "site-name": "Site name (\"og:site_name\")",
       "title": "Title (\"og:title\")",
       "description": "Description (\"og:description\")",
@@ -65,6 +67,14 @@
         "width": "Width (\"og:image:width\")",
         "height": "Height (\"og:image:height\")",
         "alt": "Alt (\"og:image:alt\")"
+      },
+      "article-overview": {
+        "section": "Section",
+        "author": "Author",
+        "published-time": "Publication date",
+        "modified-time": "Last modification date",
+        "expiration-time": "Expiration date",
+        "tags": "Tags"
       }
     },
     "twitter-overview": {

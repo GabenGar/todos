@@ -1,5 +1,4 @@
 import type { IElementType, IMaybe, IOneOrMany } from "@repo/ui/types";
-import type { IKnownHTTPEquivName } from "./http-equiv";
 import type { IJSONLDMeta } from "./json-ld/types";
 import type { IKnownMetaName } from "./known-meta-names";
 
@@ -53,7 +52,17 @@ export interface IOpenGraph {
     type?: string;
   };
   url?: string;
+  article?: IOpenGraphArticle;
   unknownTags?: IOpenGraphMetaTag[];
+}
+
+export interface IOpenGraphArticle {
+  section?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  expirationTime?: string;
+  author?: string;
+  tags?: string[];
 }
 
 export interface ITwitterTags {
@@ -69,12 +78,15 @@ export interface ITwitterTags {
   };
   creator?: string;
   card?: string;
+  
   unknownTags?: ITwitterMetaTag[];
 }
 
+
+
 export interface IHTTPEquiv {
-  known?: IHTTPEquivTag[]
-  unknown?: IHTTPEquivTag[]
+  known?: IHTTPEquivTag[];
+  unknown?: IHTTPEquivTag[];
 }
 
 export interface IHTTPEquivTag {

@@ -109,6 +109,7 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name
 - https://wiki.whatwg.org/wiki/MetaExtensions
+- https://microformats.org/wiki/existing-rel-values
 - https://github.com/dvorapa/meta-version
 - https://ogp.me
 - https://json-ld.org
@@ -119,7 +120,10 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 - https://atproto.com
 - https://bsky.app
 - https://en.wikipedia.org/wiki/Main_Page
-- https://jsld.org/
+- https://jsld.org
+- https://brittlebit.org/specifications/html-meta-page-version/specification-for-html-meta-element-with-name-value-page-version.html
+- https://www.w3.org/TR/2010/NOTE-curie-20101216/
+- https://cthoyt.com/2021/09/14/curies.html
 
 [1]: https://turborepo.dev/docs/reference/prune
 [2]: https://react.dev/reference/react-dom/components/common#common-props

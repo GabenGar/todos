@@ -4,12 +4,12 @@ import { Preformatted } from "@repo/ui/formatting";
 import { List, ListItem } from "@repo/ui/lists";
 import { useTranslation } from "#hooks";
 import type { ISEO } from "#lib/seo";
+import { HTTPEquivView } from "./http-equiv";
 import { JSONLDOverview } from "./json-ld/json-ld";
 import { MetaTagView } from "./meta";
-import { OpenGraphView } from "./opengraph";
+import { OpenGraphView } from "./opengraph/opengraph";
 import { TwitterOverview } from "./twitter";
 import { UnknownMetaTagView } from "./unknown-meta";
-import { HTTPEquivView } from "./http-equiv";
 
 interface ISEOViewProps {
   seo: ISEO;

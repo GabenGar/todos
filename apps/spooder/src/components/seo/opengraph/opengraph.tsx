@@ -4,6 +4,7 @@ import { Preformatted } from "@repo/ui/formatting";
 import { List, ListItem, OneOrManyItems } from "@repo/ui/lists";
 import { useTranslation } from "#hooks";
 import type { IOpenGraph, IOpenGraphMetaTag } from "#lib/seo";
+import { OpenGraphArticle } from "./article";
 
 interface IProps {
   openGraph: IOpenGraph;
@@ -25,6 +26,7 @@ export function OpenGraphView( { openGraph }: IProps ) {
     title,
     type,
     url,
+    article,
     unknownTags,
   } = openGraph;
 
@@ -81,10 +83,28 @@ export function OpenGraphView( { openGraph }: IProps ) {
         />
       ) }
 
-      { ! type ? undefined : (
+      <DescriptionSection
+        dKey={ t( ( t ) => t.seo[ "opengraph-overview" ].type ) }
+        dValue={ type }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      { ! article ? undefined : (
         <DescriptionSection
-          dKey={ t( ( t ) => t.seo[ "opengraph-overview" ].type ) }
-          dValue={ type }
+          dKey={ t( ( t ) => t.seo[ "opengraph-overview" ].article ) }
+          dValue={
+            <Details
+              summary={ t(
+                ( t ) => t.seo[ "opengraph-overview" ][ "article-keys" ],
+                { count: Object.keys( article ).length },
+              ) }
+              isSummaryPreformatted
+            >
+              <OpenGraphArticle article={ article } />
+            </Details>
+          }
           isKeyPreformatted
           isValuePreformatted
         />

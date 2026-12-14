@@ -1,5 +1,6 @@
 import type { IElementType } from "@repo/ui/types";
 import { collectUnknownElementAttributes } from "#lib/dom";
+import { SpooderError } from "#lib/errors";
 import type { IOpenGraph, IOpenGraphMetaTag } from "./types";
 
 export const openGraphMetaNames = new Set( [
@@ -15,6 +16,13 @@ export const openGraphMetaNames = new Set( [
   "og:image:width",
   "og:image:height",
   "og:image:alt",
+  // https://ogp.me/#type_article
+  "article:section",
+  "article:published_time",
+  "article:modified_time",
+  "article:expiration_time",
+  "article:author",
+  "article:tag",
 ] as const );
 
 type IOpenGraphMetaName = IElementType< typeof openGraphMetaNames >;
@@ -29,7 +37,11 @@ export function isOpenGraphElement( element: HTMLMetaElement ) {
   const name = element.getAttribute( "name" );
   const property = element.getAttribute( "property" );
 
-  if ( name?.startsWith( "og:" ) || property?.startsWith( "og:" ) ) {
+  if (
+    name?.startsWith( "og:" ) ||
+    property?.startsWith( "og:" ) ||
+    property?.startsWith( "article:" )
+  ) {
     return true;
   }
 
@@ -138,14 +150,14 @@ export function collectOpenGraphElement(
           openGraph.image.height = content;
           break;
         }
-        
+
         case "og:image:alt": {
           openGraph.image.alt = content;
           break;
         }
 
         default: {
-          throw new Error(
+          throw new SpooderError(
             `Unknown opengraph tag name "${ resolvedName satisfies never }".`,
           );
         }
@@ -169,6 +181,60 @@ export function collectOpenGraphElement(
       }
 
       break;
+    }
+
+    case "article:section":
+    case "article:published_time":
+    case "article:modified_time":
+    case "article:expiration_time":
+    case "article:author":
+    case "article:tag": {
+      if ( ! openGraph.article ) {
+        openGraph.article = {};
+      }
+
+      switch ( resolvedName ) {
+        case "article:section": {
+          openGraph.article.section = content;
+          break;
+        }
+
+        case "article:published_time": {
+          openGraph.article.publishedTime = content;
+          break;
+        }
+
+        case "article:modified_time": {
+          openGraph.article.modifiedTime = content;
+          break;
+        }
+
+        case "article:expiration_time": {
+          openGraph.article.expirationTime = content;
+          break;
+        }
+
+        case "article:author": {
+          openGraph.article.author = content;
+          break;
+        }
+
+        case "article:tag": {
+          if ( ! openGraph.article.tags ) {
+            openGraph.article.tags = [];
+          }
+
+          // biome-ignore lint/style/noNonNullAssertion: don't care
+          openGraph.article.tags.push( content! );
+          break;
+        }
+
+        default: {
+          throw new SpooderError(
+            `Unknown opengraph tag name "${ resolvedName satisfies never }".`,
+          );
+        }
+      }
     }
 
     default: {
