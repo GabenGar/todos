@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface ISoftwareApplicationJSONLD extends IValidJSONLD {
   "@type": "SoftwareApplication";
@@ -8,3 +9,14 @@ export interface ISoftwareApplicationJSONLD extends IValidJSONLD {
   operatingSystem?: string;
   description: string;
 }
+
+export const softwareApplicationKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof ISoftwareApplicationJSONLD >( [
+    "applicationCategory",
+    "description",
+    "name",
+    "url",
+    "operatingSystem",
+  ] ),
+);

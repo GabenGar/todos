@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IWebPageJSONLD extends IValidJSONLD {
   "@type": "WebPage";
@@ -42,3 +43,8 @@ export interface IWebPageJSONLD extends IValidJSONLD {
     }[];
   };
 }
+
+export const webPageKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IWebPageJSONLD >( [ "mainEntity", "url" ] ),
+);

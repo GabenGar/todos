@@ -1,96 +1,15 @@
 import { collectUnknownObjectKeys } from "@repo/ui/objects";
-import { mergeSets } from "@repo/ui/sets";
-import type { IJSONLD, IKnownJSONLD, IValidJSONLD } from "./types";
-import type { IArticleJSONLD } from "./types/article";
-import type { IFAQPageJSONLD } from "./types/faq-page";
-import type { IOrganizationJSONLD } from "./types/organization";
-import type { IProfilePageJSONLD } from "./types/profile-page";
-import type { ISoftwareApplicationJSONLD } from "./types/software-application";
-import type { IVideoObjectJSONLD } from "./types/video-object";
-import type { IWebPageJSONLD } from "./types/web-page";
-import type { IWebSiteJSONLD } from "./types/web-site";
-
-const baseKnownKeys = new Set< keyof IValidJSONLD >( [
-  "@context",
-  "@type",
-  "@id",
-] );
-const organizationKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IOrganizationJSONLD >( [
-    "name",
-    "alternateName",
-    "url",
-    "logo",
-    "sameAs",
-    "description",
-  ] ),
-);
-const websiteKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IWebSiteJSONLD >( [
-    "name",
-    "potentialAction",
-    "publisher",
-    "url",
-  ] ),
-);
-
-const softwareApplicationKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof ISoftwareApplicationJSONLD >( [
-    "applicationCategory",
-    "description",
-    "name",
-    "url",
-    "operatingSystem",
-  ] ),
-);
-const faqPageKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IFAQPageJSONLD >( [ "mainEntity" ] ),
-);
-const profilePageKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IProfilePageJSONLD >( [
-    "mainEntity",
-    "dateCreated",
-    "contentRating",
-  ] ),
-);
-const articlePageKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IArticleJSONLD >( [
-    "author",
-    "dateModified",
-    "datePublished",
-    "headline",
-    "image",
-    "mainEntity",
-    "name",
-    "publisher",
-    "sameAs",
-    "url",
-  ] ),
-);
-const webPageKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IWebPageJSONLD >( [ "mainEntity", "url" ] ),
-);
-const videoObjectKeys = mergeSets(
-  baseKnownKeys,
-  new Set< keyof IVideoObjectJSONLD >( [
-    "actor",
-    "contentUrl",
-    "description",
-    "duration",
-    "isFamilyFriendly",
-    "name",
-    "thumbnailUrl",
-    "uploadDate",
-    "url",
-  ] ),
-);
+import { SpooderError } from "#lib/errors";
+import type { IJSONLD, IKnownJSONLD } from "./types";
+import { articlePageKeys } from "./types/article";
+import { blogPostingKeys } from "./types/blog-posting";
+import { faqPageKeys } from "./types/faq-page";
+import { organizationKeys } from "./types/organization";
+import { profilePageKeys } from "./types/profile-page";
+import { softwareApplicationKeys } from "./types/software-application";
+import { videoObjectKeys } from "./types/video-object";
+import { webPageKeys } from "./types/web-page";
+import { websiteKeys } from "./types/web-site";
 
 export function parseKnownJSONLD( input: IKnownJSONLD ): IJSONLD {
   const type = input[ "@type" ];
@@ -137,8 +56,15 @@ export function parseKnownJSONLD( input: IKnownJSONLD ): IJSONLD {
       break;
     }
 
+    case "BlogPosting": {
+      unknownKeys = collectUnknownObjectKeys( input, blogPostingKeys );
+      break;
+    }
+    
     default: {
-      throw new Error( `Unknown JSON-LD type "${ type satisfies never }"` );
+      throw new SpooderError(
+        `Unknown JSON-LD type "${ type satisfies never }"`,
+      );
     }
   }
 

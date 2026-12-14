@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IArticleJSONLD extends IValidJSONLD {
   "@type": "Article";
@@ -23,3 +24,19 @@ export interface IArticleJSONLD extends IValidJSONLD {
   image?: string;
   headline?: string;
 }
+
+export const articlePageKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IArticleJSONLD >( [
+    "author",
+    "dateModified",
+    "datePublished",
+    "headline",
+    "image",
+    "mainEntity",
+    "name",
+    "publisher",
+    "sameAs",
+    "url",
+  ] ),
+);

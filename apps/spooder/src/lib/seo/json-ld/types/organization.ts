@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IOrganizationJSONLD extends IValidJSONLD {
   "@type": "Organization";
@@ -9,3 +10,14 @@ export interface IOrganizationJSONLD extends IValidJSONLD {
   description?: string;
   sameAs?: string[];
 }
+export const organizationKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IOrganizationJSONLD >( [
+    "name",
+    "alternateName",
+    "url",
+    "logo",
+    "sameAs",
+    "description",
+  ] ),
+);

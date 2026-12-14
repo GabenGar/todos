@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IProfilePageJSONLD extends IValidJSONLD {
   "@type": "ProfilePage";
@@ -54,3 +55,12 @@ export interface IProfilePageJSONLD extends IValidJSONLD {
     commentCount?: number;
   }[];
 }
+
+export const profilePageKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IProfilePageJSONLD >( [
+    "mainEntity",
+    "dateCreated",
+    "contentRating",
+  ] ),
+);

@@ -1,4 +1,5 @@
 export { IArticleJSONLD } from "./article";
+export { IBlogPostingJSONLD } from "./blog-posting";
 export { IFAQPageJSONLD } from "./faq-page";
 export { IOrganizationJSONLD } from "./organization";
 export { IProfilePageJSONLD } from "./profile-page";

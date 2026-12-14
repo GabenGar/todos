@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IVideoObjectJSONLD extends IValidJSONLD {
   "@type": "VideoObject";
@@ -12,3 +13,18 @@ export interface IVideoObjectJSONLD extends IValidJSONLD {
   contentUrl?: string;
   actor?: { "@type": "Person"; name?: string }[];
 }
+
+export const videoObjectKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IVideoObjectJSONLD >( [
+    "actor",
+    "contentUrl",
+    "description",
+    "duration",
+    "isFamilyFriendly",
+    "name",
+    "thumbnailUrl",
+    "uploadDate",
+    "url",
+  ] ),
+);

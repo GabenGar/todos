@@ -1,4 +1,5 @@
-import type { IValidJSONLD } from "../types";
+import { mergeSets } from "@repo/ui/sets";
+import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IWebSiteJSONLD extends IValidJSONLD {
   "@type": "WebSite";
@@ -16,3 +17,13 @@ export interface IWebSiteJSONLD extends IValidJSONLD {
     };
   };
 }
+
+export const websiteKeys = mergeSets(
+  baseKnownKeys,
+  new Set< keyof IWebSiteJSONLD >( [
+    "name",
+    "potentialAction",
+    "publisher",
+    "url",
+  ] ),
+);

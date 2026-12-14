@@ -12,6 +12,7 @@ import { SoftwareApplicationJSONLD } from "./json-ld-types/software-application"
 import { VideoObjectJSONLD } from "./json-ld-types/video-object";
 import { WebPageJSONLD } from "./json-ld-types/web-page";
 import { WebsiteJSONLD } from "./json-ld-types/website";
+import { BlogPostingJSONLD } from "./json-ld-types/blog-posting";
 
 interface IProps {
   jsonLD: IJSONLD;
@@ -100,6 +101,17 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
           ],
       );
       component = <VideoObjectJSONLD jsonLD={ jsonLD } />;
+      break;
+    }
+
+    case "BlogPosting": {
+      title = t(
+        ( t ) =>
+          t.seo[ "json-ld-overview" ][ "type-overview" ][ "blog-posting" ][
+            "type-name"
+          ],
+      );
+      component = <BlogPostingJSONLD jsonLD={ jsonLD } />;
       break;
     }
 

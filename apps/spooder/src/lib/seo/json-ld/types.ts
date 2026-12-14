@@ -1,5 +1,6 @@
 import type { IElementType, IOneOrMany } from "@repo/ui/types";
 import type { IArticleJSONLD } from "./types/article";
+import type { IBlogPostingJSONLD } from "./types/blog-posting";
 import type { IFAQPageJSONLD } from "./types/faq-page";
 import type { IOrganizationJSONLD } from "./types/organization";
 import type { IProfilePageJSONLD } from "./types/profile-page";
@@ -8,7 +9,7 @@ import type { IVideoObjectJSONLD } from "./types/video-object";
 import type { IWebPageJSONLD } from "./types/web-page";
 import type { IWebSiteJSONLD } from "./types/web-site";
 
-const knownJSONLDTypes = new Set( [
+const knownJSONLDTypes = new Set< IKnownJSONLD[ "@type" ] >( [
   "Organization",
   "SoftwareApplication",
   "FAQPage",
@@ -17,7 +18,8 @@ const knownJSONLDTypes = new Set( [
   "Article",
   "WebPage",
   "VideoObject",
-] satisfies IKnownJSONLD[ "@type" ][] );
+  "BlogPosting",
+] );
 
 type IKnownJSONLDType = IElementType< typeof knownJSONLDTypes >;
 
@@ -33,7 +35,8 @@ export type IKnownJSONLD =
   | IProfilePageJSONLD
   | IArticleJSONLD
   | IWebPageJSONLD
-  | IVideoObjectJSONLD;
+  | IVideoObjectJSONLD
+  | IBlogPostingJSONLD;
 
 export interface IValidJSONLD {
   "@context": string;
@@ -44,6 +47,12 @@ export interface IValidJSONLD {
 export function isKnownJSONLDType( input: unknown ): input is IKnownJSONLDType {
   return knownJSONLDTypes.has( input as IKnownJSONLDType );
 }
+
+export const baseKnownKeys = new Set< keyof IValidJSONLD >( [
+  "@context",
+  "@type",
+  "@id",
+] );
 
 export interface IJSONLDMeta {
   items?: IOneOrMany< IJSONLD >;
