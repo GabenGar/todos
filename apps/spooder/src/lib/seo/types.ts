@@ -62,6 +62,7 @@ export interface IOpenGraphArticle {
   modifiedTime?: string;
   expirationTime?: string;
   author?: string;
+  publisher?: string
   tags?: string[];
 }
 
@@ -113,6 +114,10 @@ export interface ITwitterMetaTag {
   name?: string;
   content?: string;
   unknownAttributes?: Map< string, IMaybe< IOneOrMany< string > > >;
+}
+
+export interface IMiscellaneousMeta {
+  
 }
 
 export interface IUnknownMetaTag

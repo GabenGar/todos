@@ -71,6 +71,7 @@
       "article-overview": {
         "section": "Section (\"article:section\")",
         "author": "Author (\"article:author\")",
+        "publisher": "Publisher (\"article:publisher\")",
         "published-time": "Publication date (\"article:published_time\")",
         "modified-time": "Last modification date (\"article:modified_time\")",
         "expiration-time": "Expiration date (\"article:expiration_time\")",

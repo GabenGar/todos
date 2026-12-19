@@ -23,6 +23,7 @@ export const openGraphMetaNames = new Set( [
   "article:expiration_time",
   "article:author",
   "article:tag",
+  "article:publisher"
 ] as const );
 
 type IOpenGraphMetaName = IElementType< typeof openGraphMetaNames >;
@@ -188,6 +189,7 @@ export function collectOpenGraphElement(
     case "article:modified_time":
     case "article:expiration_time":
     case "article:author":
+    case "article:publisher":
     case "article:tag": {
       if ( ! openGraph.article ) {
         openGraph.article = {};
@@ -227,6 +229,11 @@ export function collectOpenGraphElement(
           // biome-ignore lint/style/noNonNullAssertion: don't care
           openGraph.article.tags.push( content! );
           break;
+        }
+
+        case "article:publisher": {
+          openGraph.article.publisher = content
+          break
         }
 
         default: {

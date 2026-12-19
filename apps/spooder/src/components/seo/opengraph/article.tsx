@@ -11,8 +11,15 @@ interface IProps {
 
 export function OpenGraphArticle( { article }: IProps ) {
   const { t } = useTranslation();
-  const { section, author, publishedTime, modifiedTime, expirationTime, tags } =
-    article;
+  const {
+    section,
+    author,
+    publishedTime,
+    modifiedTime,
+    expirationTime,
+    tags,
+    publisher,
+  } = article;
 
   return (
     <DescriptionList>
@@ -70,6 +77,17 @@ export function OpenGraphArticle( { article }: IProps ) {
           ( t ) => t.seo[ "opengraph-overview" ][ "article-overview" ].author,
         ) }
         dValue={ author }
+        isKeyPreformatted
+        isValuePreformatted
+        isOptional
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "opengraph-overview" ][ "article-overview" ].publisher,
+        ) }
+        dValue={ publisher }
         isKeyPreformatted
         isValuePreformatted
         isOptional
