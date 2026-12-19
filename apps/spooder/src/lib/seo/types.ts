@@ -85,7 +85,6 @@ export interface ITwitterTags {
 }
 
 
-
 export interface IHTTPEquiv {
   known?: IHTTPEquivTag[];
   unknown?: IHTTPEquivTag[];

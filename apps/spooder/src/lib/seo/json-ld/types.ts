@@ -8,8 +8,11 @@ import type { ISoftwareApplicationJSONLD } from "./types/software-application";
 import type { IVideoObjectJSONLD } from "./types/video-object";
 import type { IWebPageJSONLD } from "./types/web-page";
 import type { IWebSiteJSONLD } from "./types/web-site";
+import { isObject } from "@repo/ui/objects";
 
-const knownJSONLDTypes = new Set< IKnownJSONLD[ "@type" ] >( [
+const knownJSONLDTypes = new Set<
+  Exclude< IKnownJSONLD, IGraphJSONLD >[ "@type" ]
+>( [
   "Organization",
   "SoftwareApplication",
   "FAQPage",
@@ -28,6 +31,7 @@ export type IJSONLD = IKnownJSONLD & {
 };
 
 export type IKnownJSONLD =
+  | IGraphJSONLD
   | IOrganizationJSONLD
   | ISoftwareApplicationJSONLD
   | IFAQPageJSONLD
@@ -42,7 +46,30 @@ export interface IValidJSONLD {
   "@context": string;
   "@type"?: string;
   "@id"?: string;
-  "@graph"?: IValidJSONLD[]
+  "@graph"?: unknown[];
+}
+
+export interface IGraphJSONLD {
+  "@context": string;
+  "@graph": unknown[];
+}
+
+export interface IGraphJSONLDItem {
+  "@id": string;
+  "@type": string;
+}
+
+export function isGraphJSONLDItem(
+  input: unknown,
+): input is IGraphJSONLDItem {
+  const result =
+    isObject( input ) &&
+    "@id" in input &&
+    typeof input[ "@id" ] === "string" &&
+    "@type" in input &&
+    typeof input[ "@type" ] === "string";
+
+  return result;
 }
 
 export function isKnownJSONLDType( input: unknown ): input is IKnownJSONLDType {
@@ -53,7 +80,7 @@ export const baseKnownKeys = new Set< keyof IValidJSONLD >( [
   "@context",
   "@type",
   "@id",
-  "@graph"
+  "@graph",
 ] );
 
 export interface IJSONLDMeta {

@@ -4,6 +4,9 @@
   "tasks": {
     "build": {
       "outputs": [ "dist/**", "build/**" ]
+    },
+    "dev": {
+      "with": ["@repo/core#dev"]
     }
   }
 }

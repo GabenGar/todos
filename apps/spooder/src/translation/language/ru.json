@@ -80,6 +80,7 @@
       "context": "Контекст",
       "type": "Тип",
       "id": "Идентификатор",
+      "graph": "Граф",
       "type-overview": {
         "organization": {
           "type": "Организация",

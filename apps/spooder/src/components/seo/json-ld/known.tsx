@@ -3,8 +3,10 @@ import { DescriptionList, DescriptionSection } from "@repo/ui/description-list";
 import { Details } from "@repo/ui/details";
 import { Preformatted } from "@repo/ui/formatting";
 import { useTranslation } from "#hooks";
-import type { IJSONLD } from "#lib/seo/json-ld";
+import { type IJSONLD, isGraphJSONLD } from "#lib/seo/json-ld";
+import { JSONLDGraph } from "./graph";
 import { ArticleJSONLD } from "./json-ld-types/article";
+import { BlogPostingJSONLD } from "./json-ld-types/blog-posting";
 import { FAQPageJSONLD } from "./json-ld-types/faq-page";
 import { OrganizationJSONLD } from "./json-ld-types/organization";
 import { ProfilePageJSONLD } from "./json-ld-types/profile-page";
@@ -12,7 +14,6 @@ import { SoftwareApplicationJSONLD } from "./json-ld-types/software-application"
 import { VideoObjectJSONLD } from "./json-ld-types/video-object";
 import { WebPageJSONLD } from "./json-ld-types/web-page";
 import { WebsiteJSONLD } from "./json-ld-types/website";
-import { BlogPostingJSONLD } from "./json-ld-types/blog-posting";
 
 interface IProps {
   jsonLD: IJSONLD;
@@ -20,7 +21,75 @@ interface IProps {
 
 export function KnownJSONLDOverview( { jsonLD }: IProps ) {
   const { t } = useTranslation();
-  const { "@type": type, unknownKeys, "@context": context, "@id": id } = jsonLD;
+
+  if ( isGraphJSONLD( jsonLD ) ) {
+    const { unknownKeys, "@context": context, "@graph": graph } = jsonLD;
+
+    return (
+      <Details
+        summary={ t( ( t ) => t.seo[ "json-ld-overview" ].graph ) }
+        isSummaryPreformatted
+      >
+        <DescriptionList>
+          <DescriptionSection
+            dKey={ t( ( t ) => t.seo[ "json-ld-overview" ].context ) }
+            dValue={ context }
+            isKeyPreformatted
+            isValuePreformatted
+          />
+
+          { ! graph ? undefined : (
+            <DescriptionSection
+              dKey={ t( ( t ) => t.seo[ "json-ld-overview" ].graph ) }
+              dValue={
+                <Details summary={ graph.length }>
+                  <JSONLDGraph graph={ graph } />
+                </Details>
+              }
+              isKeyPreformatted
+            />
+          ) }
+
+          { ! unknownKeys ? undefined : (
+            <DescriptionSection
+              dKey={ t(
+                ( t ) => t.seo[ "json-ld-overview" ][ "unknown-keys" ],
+              ) }
+              dValue={
+                <Details
+                  summary={ <Preformatted>{ unknownKeys.size }</Preformatted> }
+                >
+                  <DescriptionList>
+                    { Array.from( unknownKeys.entries() ).map(
+                      ( [ key, value ] ) => (
+                        <DescriptionSection
+                          key={ key }
+                          dKey={ key }
+                          dValue={ String( value ) }
+                          isKeyPreformatted
+                          isValuePreformatted
+                        />
+                      ),
+                    ) }
+                  </DescriptionList>
+                </Details>
+              }
+              isOptional
+              isKeyPreformatted
+            />
+          ) }
+        </DescriptionList>
+      </Details>
+    );
+  }
+
+  const {
+    "@type": type,
+    unknownKeys,
+    "@context": context,
+    "@id": id,
+    "@graph": graph,
+  } = jsonLD;
 
   let title: string;
   let component: ReactNode;
@@ -137,6 +206,18 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
+        { ! graph ? undefined : (
+          <DescriptionSection
+            dKey={ t( ( t ) => t.seo[ "json-ld-overview" ].graph ) }
+            dValue={
+              <Details summary={ graph.length }>
+                <JSONLDGraph graph={ graph } />
+              </Details>
+            }
+            isKeyPreformatted
+          />
+        ) }
 
         { component }
 

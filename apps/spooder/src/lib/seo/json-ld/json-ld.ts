@@ -2,6 +2,7 @@ import { isObject } from "@repo/ui/objects";
 import type { IMaybe } from "@repo/ui/types";
 import { parseKnownJSONLD } from "./parse";
 import {
+  type IGraphJSONLD,
   type IJSONLD,
   type IJSONLDMeta,
   type IKnownJSONLD,
@@ -72,7 +73,7 @@ export function collectJSONLD(): IMaybe< IJSONLDMeta > {
   return Object.keys( result ).length === 0 ? undefined : result;
 }
 
-function isValidJSONLD( input: unknown ): input is IValidJSONLD {
+export function isValidJSONLD( input: unknown ): input is IValidJSONLD {
   return (
     isObject( input ) &&
     ! Array.isArray( input ) &&
@@ -81,6 +82,10 @@ function isValidJSONLD( input: unknown ): input is IValidJSONLD {
   );
 }
 
-function isKnownJSONLD( input: IValidJSONLD ): input is IKnownJSONLD {
-  return isKnownJSONLDType( input[ "@type" ] );
+export function isKnownJSONLD( input: IValidJSONLD ): input is IKnownJSONLD {
+  return isKnownJSONLDType( input[ "@type" ] ) || isGraphJSONLD( input );
+}
+
+export function isGraphJSONLD( input: IValidJSONLD ): input is IGraphJSONLD {
+  return Array.isArray( input[ "@graph" ] );
 }
