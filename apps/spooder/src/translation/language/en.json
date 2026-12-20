@@ -233,7 +233,23 @@
         "web-page": {
           "type-name": "Web page",
           "url": "URL",
+          "name": "Name",
+          "description":"Description",
+          "about": "About",
+          "in-language":"In language",
+          "breadcrumb": "Breadcrumb",
+          "is-part-of": "is part of",
+          "potential-action": "Potential action",
+          "potential-action-target": "Target",
           "main-entity": "Main entity",
+          "breadcrumb-overview": {
+            "id":"ID",
+            "item-list-element": "Item list element",
+            "item-list-element-type": "Type",
+            "item-list-element-position": "Position",
+            "item-list-element-name": "Name"
+          },
+
           "main-entity-overview": {
             "type": "Type",
             "identifier": "Identifier",

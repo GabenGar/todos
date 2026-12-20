@@ -12,23 +12,249 @@ interface IProps {
 
 export function WebPageJSONLD( { jsonLD }: IProps ) {
   const { t } = useTranslation();
-  const { mainEntity, url: pageURL } = jsonLD;
+  const {
+    mainEntity,
+    url,
+    name,
+    description,
+    about,
+    inLanguage,
+    breadcrumb,
+    isPartOf,
+    potentialAction,
+  } = jsonLD;
 
-  if ( ! mainEntity ) {
-    return (
+  return (
+    <>
       <DescriptionSection
         dKey={ t(
           ( t ) =>
             t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ].url,
         ) }
-        dValue={ pageURL }
+        dValue={ url }
         isOptional
         isKeyPreformatted
         isValuePreformatted
       />
-    );
-  }
 
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ].name,
+        ) }
+        dValue={ name }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ]
+              .description,
+        ) }
+        dValue={ description }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      { ! about ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ]
+                .about,
+          ) }
+          dValue={ about[ "@id" ] }
+          isKeyPreformatted
+          isValuePreformatted
+        />
+      ) }
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+              "in-language"
+            ],
+        ) }
+        dValue={ inLanguage }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      { ! isPartOf ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                "is-part-of"
+              ],
+          ) }
+          dValue={ isPartOf[ "@id" ] }
+          isOptional
+          isKeyPreformatted
+          isValuePreformatted
+        />
+      ) }
+
+      { ! potentialAction ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                "potential-action"
+              ],
+          ) }
+          dValue={
+            <Details
+              summary={ potentialAction[ "@type" ] }
+              isSummaryPreformatted
+            >
+              <DescriptionList>
+                <DescriptionSection
+                  dKey={ t(
+                    ( t ) =>
+                      t.seo[ "json-ld-overview" ][ "type-overview" ][
+                        "web-page"
+                      ][ "potential-action-target" ],
+                  ) }
+                  dValue={ potentialAction.target }
+                  isKeyPreformatted
+                  isValuePreformatted
+                />
+              </DescriptionList>
+            </Details>
+          }
+          isOptional
+          isKeyPreformatted
+          isValuePreformatted
+        />
+      ) }
+
+      { ! breadcrumb ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ]
+                .breadcrumb,
+          ) }
+          dValue={ <Breadcrumb breadcrumb={ breadcrumb } /> }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! mainEntity ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                "main-entity"
+              ],
+          ) }
+          dValue={ <MainEntity mainEntity={ mainEntity } /> }
+          isOptional
+          isKeyPreformatted
+          isValuePreformatted
+        />
+      ) }
+    </>
+  );
+}
+
+interface IBreadcrumbProps {
+  breadcrumb: Exclude< IWebPageJSONLD[ "breadcrumb" ], undefined >;
+}
+
+function Breadcrumb( { breadcrumb }: IBreadcrumbProps ) {
+  const { t } = useTranslation();
+  const { "@type": type, "@id": id, itemListElement } = breadcrumb;
+
+  return (
+    <Details summary={ type } isSummaryPreformatted>
+      <DescriptionList>
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                "breadcrumb-overview"
+              ].id,
+          ) }
+          dValue={ id }
+          isOptional
+          isKeyPreformatted
+          isValuePreformatted
+        />
+
+        { ! itemListElement ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "breadcrumb-overview"
+                ][ "item-list-element" ],
+            ) }
+            dValue={
+              <DescriptionList isNested>
+                <DescriptionSection
+                  dKey={ t(
+                    ( t ) =>
+                      t.seo[ "json-ld-overview" ][ "type-overview" ][
+                        "web-page"
+                      ][ "breadcrumb-overview" ][ "item-list-element-type" ],
+                  ) }
+                  dValue={ itemListElement[ "@type" ] }
+                  isOptional
+                  isKeyPreformatted
+                  isValuePreformatted
+                />
+
+                <DescriptionSection
+                  dKey={ t(
+                    ( t ) =>
+                      t.seo[ "json-ld-overview" ][ "type-overview" ][
+                        "web-page"
+                      ][ "breadcrumb-overview" ][
+                        "item-list-element-position"
+                      ],
+                  ) }
+                  dValue={ itemListElement.position }
+                  isOptional
+                  isKeyPreformatted
+                  isValuePreformatted
+                />
+
+                <DescriptionSection
+                  dKey={ t(
+                    ( t ) =>
+                      t.seo[ "json-ld-overview" ][ "type-overview" ][
+                        "web-page"
+                      ][ "breadcrumb-overview" ][ "item-list-element-name" ],
+                  ) }
+                  dValue={ itemListElement.name }
+                  isOptional
+                  isKeyPreformatted
+                  isValuePreformatted
+                />
+              </DescriptionList>
+            }
+            isKeyPreformatted
+          />
+        ) }
+      </DescriptionList>
+    </Details>
+  );
+}
+
+interface IMainEntityProps {
+  mainEntity: Exclude< IWebPageJSONLD[ "mainEntity" ], undefined >;
+}
+
+function MainEntity( { mainEntity }: IMainEntityProps ) {
+  const { t } = useTranslation();
   const {
     "@type": type,
     author,
@@ -44,18 +270,7 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
   } = mainEntity;
 
   return (
-    <>
-      <DescriptionSection
-        dKey={ t(
-          ( t ) =>
-            t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ].url,
-        ) }
-        dValue={ pageURL }
-        isOptional
-        isKeyPreformatted
-        isValuePreformatted
-      />
-
+    <DescriptionList isNested>
       <DescriptionSection
         dKey={ t(
           ( t ) =>
@@ -334,13 +549,13 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
           isKeyPreformatted
         />
       ) }
-    </>
+    </DescriptionList>
   );
 }
 
 interface ICommentProps {
   comment: IElementType<
-    Required< IWebPageJSONLD[ "mainEntity" ] >[ "comment" ]
+    Required< Required< IWebPageJSONLD >[ "mainEntity" ] >[ "comment" ]
   >;
 }
 

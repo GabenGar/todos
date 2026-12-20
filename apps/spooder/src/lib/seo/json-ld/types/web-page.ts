@@ -3,8 +3,11 @@ import { baseKnownKeys, type IValidJSONLD } from "../types";
 
 export interface IWebPageJSONLD extends IValidJSONLD {
   "@type": "WebPage";
-  url: string;
-  mainEntity: {
+  url?: string;
+  name?: string;
+  description?: string;
+  inLanguage?: string;
+  mainEntity?: {
     "@type": "DiscussionForumPosting";
     url?: string;
     identifier?: string;
@@ -42,9 +45,42 @@ export interface IWebPageJSONLD extends IValidJSONLD {
       datePublished?: string;
     }[];
   };
+  isPartOf?: {
+    "@id"?: string;
+  };
+
+  breadcrumb?: IWebPageBreadcrumb;
+
+  potentialAction?: {
+    "@type": string;
+    target?: string;
+  };
+  about?: {
+    "@id"?: string;
+  };
+}
+
+interface IWebPageBreadcrumb {
+  "@type": string;
+  "@id"?: string;
+  itemListElement?: {
+    "@type": string;
+    position?: number;
+    name?: string;
+  };
 }
 
 export const webPageKeys = mergeSets(
   baseKnownKeys,
-  new Set< keyof IWebPageJSONLD >( [ "mainEntity", "url" ] ),
+  new Set< keyof IWebPageJSONLD >( [
+    "mainEntity",
+    "url",
+    "about",
+    "breadcrumb",
+    "description",
+    "inLanguage",
+    "isPartOf",
+    "name",
+    "potentialAction",
+  ] ),
 );
