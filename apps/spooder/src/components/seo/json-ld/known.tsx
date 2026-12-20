@@ -87,8 +87,7 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
     "@type": type,
     unknownKeys,
     "@context": context,
-    "@id": id,
-    "@graph": graph,
+    "@id": id
   } = jsonLD;
 
   let title: string;
@@ -206,18 +205,6 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
-
-        { ! graph ? undefined : (
-          <DescriptionSection
-            dKey={ t( ( t ) => t.seo[ "json-ld-overview" ].graph ) }
-            dValue={
-              <Details summary={ graph.length }>
-                <JSONLDGraph graph={ graph } />
-              </Details>
-            }
-            isKeyPreformatted
-          />
-        ) }
 
         { component }
 

@@ -199,13 +199,17 @@ function Logo( { logo }: ILogoProps ) {
   } = logo;
   return (
     <Details
-      summary={ t( ( t ) =>
-        ! url
-          ? t.seo[ "json-ld-overview" ][ "type-overview" ].organization[
-              "logo-overview"
-            ].unknown
-          : url,
-      ) }
+      summary={
+        url
+          ? url
+          : t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ].organization[
+                  "logo-overview"
+                ].unknown,
+            )
+      }
+      isSummaryPreformatted
     >
       <DescriptionList>
         <DescriptionSection
