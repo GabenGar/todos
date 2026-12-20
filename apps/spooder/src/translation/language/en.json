@@ -167,6 +167,9 @@
         "website": {
           "type": "Website",
           "name": "Name",
+          "alternate-name": "Alternate name",
+          "description": "Description",
+          "in-language": "In language",
           "publisher": "Publisher",
           "url": "URL",
           "potential-action": "Potentian action",

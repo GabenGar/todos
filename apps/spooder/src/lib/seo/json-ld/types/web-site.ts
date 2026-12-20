@@ -4,10 +4,10 @@ import { baseKnownKeys, type IValidJSONLD } from "../types";
 export interface IWebSiteJSONLD extends IValidJSONLD {
   "@type": "WebSite";
   name?: string;
-  publisher?: {
-    "@id"?: string;
-  };
+  alternateName?: string;
+  description?: string;
   url?: string;
+  inLanguage?: string;
   potentialAction?: {
     "@type": "SearchAction";
     "query-input"?: string;
@@ -16,14 +16,20 @@ export interface IWebSiteJSONLD extends IValidJSONLD {
       urlTemplate?: string;
     };
   };
+  publisher?: {
+    "@id"?: string;
+  };
 }
 
 export const websiteKeys = mergeSets(
   baseKnownKeys,
   new Set< keyof IWebSiteJSONLD >( [
     "name",
+    "alternateName",
+    "description",
+    "url",
+    "inLanguage",
     "potentialAction",
     "publisher",
-    "url",
   ] ),
 );

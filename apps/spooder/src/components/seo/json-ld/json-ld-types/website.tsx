@@ -8,7 +8,15 @@ interface IWebsiteProps {
 
 export function WebsiteJSONLD( { jsonLD }: IWebsiteProps ) {
   const { t } = useTranslation();
-  const { potentialAction, name, publisher, url } = jsonLD;
+  const {
+    potentialAction,
+    name,
+    publisher,
+    url,
+    alternateName,
+    description,
+    inLanguage,
+  } = jsonLD;
 
   return (
     <>
@@ -27,6 +35,43 @@ export function WebsiteJSONLD( { jsonLD }: IWebsiteProps ) {
           ( t ) => t.seo[ "json-ld-overview" ][ "type-overview" ].website.name,
         ) }
         dValue={ name }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ].website[
+              "alternate-name"
+            ],
+        ) }
+        dValue={ alternateName }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ].website.description,
+        ) }
+        dValue={ description }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ].website[
+              "in-language"
+            ],
+        ) }
+        dValue={ inLanguage }
         isOptional
         isKeyPreformatted
         isValuePreformatted
