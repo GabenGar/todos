@@ -113,10 +113,45 @@
           "type": "Organization",
           "name": "Name",
           "alternate-name": "Alternate name",
+          "legal-name": "Legal name",
           "url": "URL",
           "logo": "Logo",
+          "slogan": "Slogan",
           "description": "Description",
-          "same-as": "Same as"
+          "same-as": "Same as",
+          "address": "Address",
+          "contact-point": "Contact point",
+          "founder": "Founder",
+          "founding-date": "Founding date",
+          "logo-overview": {
+            "unknown": "Unknown",
+            "id": "ID",
+            "type": "Type",
+            "content-url": "Content URL",
+            "caption": "Caption",
+            "width": "Width",
+            "height": "Height"
+          },
+          "address-overview": {
+            "address-country": "Address country",
+            "address-locality": "Address locality",
+            "postal-code": "Postal code",
+            "street-address": "Street Address"
+          },
+          "contact-point-overview": {
+            "type": "Type",
+            "available-language": "Available languages",
+            "contact-type": "Contact type",
+            "email": "Email",
+            "url": "URL"
+          },
+          "founder-overview": {
+            "type": "Type",
+            "name": "Name",
+            "job-title": "Job title",
+            "url": "URL",
+            "same-as": "Same as"
+          }
         },
         "software-application": {
           "type": "Software application",
