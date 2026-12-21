@@ -1,14 +1,16 @@
+import { isObject } from "@repo/ui/objects";
 import type { IElementType, IOneOrMany } from "@repo/ui/types";
 import type { IArticleJSONLD } from "./types/article";
 import type { IBlogPostingJSONLD } from "./types/blog-posting";
+import type { IBreadcrumbListJSONLD } from "./types/breadcrumb-list";
 import type { IFAQPageJSONLD } from "./types/faq-page";
 import type { IOrganizationJSONLD } from "./types/organization";
+import type { IPersonJSONLD } from "./types/person";
 import type { IProfilePageJSONLD } from "./types/profile-page";
 import type { ISoftwareApplicationJSONLD } from "./types/software-application";
 import type { IVideoObjectJSONLD } from "./types/video-object";
 import type { IWebPageJSONLD } from "./types/web-page";
 import type { IWebSiteJSONLD } from "./types/web-site";
-import { isObject } from "@repo/ui/objects";
 
 const knownJSONLDTypes = new Set<
   Exclude< IKnownJSONLD, IGraphJSONLD >[ "@type" ]
@@ -22,6 +24,8 @@ const knownJSONLDTypes = new Set<
   "WebPage",
   "VideoObject",
   "BlogPosting",
+  "BreadcrumbList",
+  "Person",
 ] );
 
 type IKnownJSONLDType = IElementType< typeof knownJSONLDTypes >;
@@ -40,7 +44,9 @@ export type IKnownJSONLD =
   | IArticleJSONLD
   | IWebPageJSONLD
   | IVideoObjectJSONLD
-  | IBlogPostingJSONLD;
+  | IBlogPostingJSONLD
+  | IPersonJSONLD
+  | IBreadcrumbListJSONLD;
 
 export interface IValidJSONLD {
   "@context": string;
@@ -59,9 +65,7 @@ export interface IGraphJSONLDItem {
   "@type": string;
 }
 
-export function isGraphJSONLDItem(
-  input: unknown,
-): input is IGraphJSONLDItem {
+export function isGraphJSONLDItem( input: unknown ): input is IGraphJSONLDItem {
   const result =
     isObject( input ) &&
     "@id" in input &&

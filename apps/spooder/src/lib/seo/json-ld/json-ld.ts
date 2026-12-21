@@ -29,6 +29,26 @@ export function collectJSONLD(): IMaybe< IJSONLDMeta > {
       continue;
     }
 
+    if ( Array.isArray( parsedContent ) ) {
+      for ( const item of parsedContent ) {
+        if ( ! isValidJSONLD( item ) ) {
+          invalidItems.push( content );
+          continue;
+        }
+
+        if ( ! isKnownJSONLD( item ) ) {
+          unknownItems.push( item );
+          continue;
+        }
+
+        const jsonLD = parseKnownJSONLD( item );
+
+        items.push( jsonLD );
+      }
+
+      continue;
+    }
+
     if ( ! isValidJSONLD( parsedContent ) ) {
       invalidItems.push( content );
       continue;

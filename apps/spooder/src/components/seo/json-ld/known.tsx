@@ -9,11 +9,13 @@ import { ArticleJSONLD } from "./json-ld-types/article";
 import { BlogPostingJSONLD } from "./json-ld-types/blog-posting";
 import { FAQPageJSONLD } from "./json-ld-types/faq-page";
 import { OrganizationJSONLD } from "./json-ld-types/organization";
+import { PersonJSONLD } from "./json-ld-types/person";
 import { ProfilePageJSONLD } from "./json-ld-types/profile-page";
 import { SoftwareApplicationJSONLD } from "./json-ld-types/software-application";
 import { VideoObjectJSONLD } from "./json-ld-types/video-object";
 import { WebPageJSONLD } from "./json-ld-types/web-page";
 import { WebsiteJSONLD } from "./json-ld-types/website";
+import { BreadcrumbList } from "./json-ld-types/breadcrumb-list";
 
 interface IProps {
   jsonLD: IJSONLD;
@@ -83,12 +85,7 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
     );
   }
 
-  const {
-    "@type": type,
-    unknownKeys,
-    "@context": context,
-    "@id": id
-  } = jsonLD;
+  const { "@type": type, unknownKeys, "@context": context, "@id": id } = jsonLD;
 
   let title: string;
   let component: ReactNode;
@@ -180,6 +177,26 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
           ],
       );
       component = <BlogPostingJSONLD jsonLD={ jsonLD } />;
+      break;
+    }
+
+    case "Person": {
+      title = t(
+        ( t ) =>
+          t.seo[ "json-ld-overview" ][ "type-overview" ].person[ "type-name" ],
+      );
+      component = <PersonJSONLD jsonLD={ jsonLD } />;
+      break;
+    }
+
+    case "BreadcrumbList": {
+      title = t(
+        ( t ) =>
+          t.seo[ "json-ld-overview" ][ "type-overview" ][ "breadcrumb-list" ][
+            "type-name"
+          ],
+      );
+      component = <BreadcrumbList jsonLD={ jsonLD } />;
       break;
     }
 

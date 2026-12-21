@@ -22,6 +22,8 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
     breadcrumb,
     isPartOf,
     potentialAction,
+    publisher,
+    video
   } = jsonLD;
 
   return (

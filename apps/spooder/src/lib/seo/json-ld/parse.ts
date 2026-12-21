@@ -4,8 +4,10 @@ import { isGraphJSONLD } from "./json-ld";
 import type { IJSONLD, IKnownJSONLD } from "./types";
 import { articlePageKeys } from "./types/article";
 import { blogPostingKeys } from "./types/blog-posting";
+import { breadcrumbListKeys } from "./types/breadcrumb-list";
 import { faqPageKeys } from "./types/faq-page";
 import { organizationKeys } from "./types/organization";
+import { personKeys } from "./types/person";
 import { profilePageKeys } from "./types/profile-page";
 import { softwareApplicationKeys } from "./types/software-application";
 import { videoObjectKeys } from "./types/video-object";
@@ -63,6 +65,16 @@ export function parseKnownJSONLD( input: IKnownJSONLD ): IJSONLD {
 
     case "BlogPosting": {
       unknownKeys = collectUnknownObjectKeys( input, blogPostingKeys );
+      break;
+    }
+
+    case "Person": {
+      unknownKeys = collectUnknownObjectKeys( input, personKeys );
+      break;
+    }
+
+    case "BreadcrumbList": {
+      unknownKeys = collectUnknownObjectKeys( input, breadcrumbListKeys );
       break;
     }
 

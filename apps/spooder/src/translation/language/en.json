@@ -338,6 +338,25 @@
           "main-entity-of-page-type": "Type",
           "main-entity-of-page-id": "Identifier",
           "url": "URL"
+        },
+        "person": {
+          "type-name": "Person",
+          "name": "Name",
+          "image": "Image",
+          "description": "Description",
+          "job-title": "Job title",
+          "gender": "Gender",
+          "nationality": "Nationality",
+          "birth-date": "Birth date",
+          "url": "URL"
+        },
+        "breadcrumb-list": {
+          "type-name": "Breadcrumb list",
+          "item-list-element":"Item list element",
+          "item-list-element-type": "Type",
+          "item-list-element-item": "Item",
+          "item-list-element-name": "Name",
+          "item-list-element-position": "Position" 
         }
       }
     }

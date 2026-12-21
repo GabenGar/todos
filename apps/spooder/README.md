@@ -125,6 +125,7 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 - https://www.w3.org/TR/2010/NOTE-curie-20101216
 - https://cthoyt.com/2021/09/14/curies.html
 - https://fediverse.codeberg.page/fep/fep/2345
+- https://schema.org
 
 [1]: https://turborepo.dev/docs/reference/prune
 [2]: https://react.dev/reference/react-dom/components/common#common-props
