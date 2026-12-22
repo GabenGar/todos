@@ -234,22 +234,58 @@
           "type-name": "Web page",
           "url": "URL",
           "name": "Name",
-          "description":"Description",
+          "description": "Description",
           "about": "About",
-          "in-language":"In language",
+          "in-language": "In language",
           "breadcrumb": "Breadcrumb",
           "is-part-of": "is part of",
           "potential-action": "Potential action",
           "potential-action-target": "Target",
+          "publisher": "Publisher",
+          "video": "Video",
           "main-entity": "Main entity",
           "breadcrumb-overview": {
-            "id":"ID",
+            "id": "ID",
             "item-list-element": "Item list element",
             "item-list-element-type": "Type",
             "item-list-element-position": "Position",
             "item-list-element-name": "Name"
           },
-
+          "publisher-overview": {
+            "name": "Name",
+            "logo": "Logo",
+            "logo-overview": {
+              "url": "URL",
+              "width": "Width",
+              "height": "Height"
+            }
+          },
+          "video-overview": {
+            "name": "Name",
+            "description": "Description",
+            "caption": "Caption",
+            "thumbnail": "Thumbnail",
+            "thumbnail-url": "Thumbnail URL",
+            "genre": "Genre",
+            "actor": "Actor",
+            "author": "Author",
+            "content-url": "Content URL",
+            "duration": "Duration",
+            "date-published": "Publication date",
+            "upload-date": "Upload date",
+            "is-family-friendly": "Is family-friendly",
+            "keywords": "Keywords",
+            "width": "Width",
+            "height": "Height",
+            "player-type": "Player type",
+            "video-quality": "Video quality",
+            "aggregate-rating": "Aggregate rating",
+            "associated-media": "Associated media",
+            "comment-count": "Comment count",
+            "interaction-statistic": "Interaction statistic",
+            "url": "URL",
+            "embed-url": "Embed URL"
+          },
           "main-entity-overview": {
             "type": "Type",
             "identifier": "Identifier",
@@ -352,11 +388,11 @@
         },
         "breadcrumb-list": {
           "type-name": "Breadcrumb list",
-          "item-list-element":"Item list element",
+          "item-list-element": "Item list element",
           "item-list-element-type": "Type",
           "item-list-element-item": "Item",
           "item-list-element-name": "Name",
-          "item-list-element-position": "Position" 
+          "item-list-element-position": "Position"
         }
       }
     }

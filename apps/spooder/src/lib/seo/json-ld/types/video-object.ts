@@ -11,7 +11,7 @@ export interface IVideoObjectJSONLD extends IValidJSONLD {
   thumbnailUrl?: string;
   duration?: string;
   contentUrl?: string;
-  actor?: { "@type": "Person"; name?: string }[];
+  actor?: { "@type": string; name?: string }[];
 }
 
 export const videoObjectKeys = mergeSets(
