@@ -112,10 +112,7 @@ function DescriptionSectionComponent( {
     ...blockProps
   } = props;
 
-  return isOptional && dValue === undefined ? (
-    // biome-ignore lint/complexity/noUselessFragments: it has to be this way for decorator to work
-    <></>
-  ) : (
+  return isOptional && dValue === undefined ? undefined : (
     <div className={ blockClass } { ...blockProps }>
       <DescriptionTerm className={ styles.key }>
         { isKeyPreformatted ? (

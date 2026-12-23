@@ -928,6 +928,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -940,6 +941,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -952,6 +954,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -964,6 +967,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -976,42 +980,124 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ].genre,
-          ) }
-          dValue={ genre }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ].actor,
-          ) }
-          dValue={ actor }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ].author,
-          ) }
-          dValue={ author }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
+
+        { ! genre ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ].genre,
+            ) }
+            dValue={
+              <OneOrManyItems
+                isOrdered
+                summary={ genre.length }
+                isSummaryPreformatted
+                item={ genre }
+                itemElement={ ( genre ) => String( genre ) }
+                isItemPreformatted
+              />
+            }
+            isKeyPreformatted
+          />
+        ) }
+
+        { ! actor ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ].actor,
+            ) }
+            dValue={
+              <OneOrManyItems
+                isOrdered
+                summary={ actor.length }
+                isSummaryPreformatted
+                item={ actor }
+                itemElement={ ( actor ) => {
+                  const { "@type": type, name } = actor;
+
+                  return (
+                    <DescriptionList>
+                      <DescriptionSection
+                        dKey={ t(
+                          ( t ) =>
+                            t.seo[ "json-ld-overview" ][ "type-overview" ][
+                              "web-page"
+                            ][ "video-overview" ][ "actor-type" ],
+                        ) }
+                        dValue={ type }
+                        isKeyPreformatted
+                        isValuePreformatted
+                      />
+
+                      <DescriptionSection
+                        dKey={ t(
+                          ( t ) =>
+                            t.seo[ "json-ld-overview" ][ "type-overview" ][
+                              "web-page"
+                            ][ "video-overview" ][ "actor-name" ],
+                        ) }
+                        dValue={ name }
+                        isOptional
+                        isKeyPreformatted
+                        isValuePreformatted
+                      />
+                    </DescriptionList>
+                  );
+                } }
+              />
+            }
+            isKeyPreformatted
+          />
+        ) }
+
+        { ! author ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ].author,
+            ) }
+            dValue={
+              <Details summary={ author[ "@type" ] }>
+                <DescriptionList>
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][ "author-name" ],
+                    ) }
+                    dValue={ author.name }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][ "author-url" ],
+                    ) }
+                    dValue={ author.url }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+                </DescriptionList>
+              </Details>
+            }
+            isKeyPreformatted
+          />
+        ) }
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1024,6 +1110,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1036,6 +1123,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1048,6 +1136,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1060,6 +1149,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1072,18 +1162,29 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ].keywords,
-          ) }
-          dValue={ keywords }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
+
+        { ! keywords ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ].keywords,
+            ) }
+            dValue={
+              <OneOrManyItems
+                isOrdered
+                summary={ keywords.length }
+                isSummaryPreformatted
+                item={ keywords }
+                itemElement={ ( keyword ) => String( keyword ) }
+                isItemPreformatted
+              />
+            }
+            isKeyPreformatted
+          />
+        ) }
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1096,6 +1197,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1108,6 +1210,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1120,6 +1223,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1132,30 +1236,148 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ][ "aggregate-rating" ],
-          ) }
-          dValue={ aggregateRating }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
-        <DescriptionSection
-          dKey={ t(
-            ( t ) =>
-              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
-                "video-overview"
-              ][ "associated-media" ],
-          ) }
-          dValue={ associatedMedia }
-          isOptional
-          isKeyPreformatted
-          isValuePreformatted
-        />
+
+        { ! aggregateRating ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ][ "aggregate-rating" ],
+            ) }
+            dValue={
+              <Details summary={ aggregateRating[ "@type" ] }>
+                <DescriptionList>
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][
+                          "aggregate-rating-rating-count"
+                        ],
+                    ) }
+                    dValue={ aggregateRating.ratingCount }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][
+                          "aggregate-rating-rating-value"
+                        ],
+                    ) }
+                    dValue={ aggregateRating.ratingValue }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][ "aggregate-rating-best-rating" ],
+                    ) }
+                    dValue={ aggregateRating.bestRating }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+
+                  <DescriptionSection
+                    dKey={ t(
+                      ( t ) =>
+                        t.seo[ "json-ld-overview" ][ "type-overview" ][
+                          "web-page"
+                        ][ "video-overview" ][
+                          "aggregate-rating-worst-rating"
+                        ],
+                    ) }
+                    dValue={ aggregateRating.worstRating }
+                    isOptional
+                    isKeyPreformatted
+                    isValuePreformatted
+                  />
+                </DescriptionList>
+              </Details>
+            }
+            isKeyPreformatted
+          />
+        ) }
+
+        { ! associatedMedia ? undefined : (
+          <DescriptionSection
+            dKey={ t(
+              ( t ) =>
+                t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ][
+                  "video-overview"
+                ][ "associated-media" ],
+            ) }
+            dValue={
+              <OneOrManyItems
+                isOrdered
+                summary={ associatedMedia.length }
+                isSummaryPreformatted
+                item={ associatedMedia }
+                itemElement={ ( media ) => {
+                  const { "@type": type, name, url } = media;
+
+                  return (
+                    <DescriptionList>
+                      <DescriptionSection
+                        dKey={ t(
+                          ( t ) =>
+                            t.seo[ "json-ld-overview" ][ "type-overview" ][
+                              "web-page"
+                            ][ "video-overview" ][ "associated-media-type" ],
+                        ) }
+                        dValue={ type }
+                        isOptional
+                        isKeyPreformatted
+                        isValuePreformatted
+                      />
+
+                      <DescriptionSection
+                        dKey={ t(
+                          ( t ) =>
+                            t.seo[ "json-ld-overview" ][ "type-overview" ][
+                              "web-page"
+                            ][ "video-overview" ][ "associated-media-name" ],
+                        ) }
+                        dValue={ name }
+                        isOptional
+                        isKeyPreformatted
+                        isValuePreformatted
+                      />
+
+                      <DescriptionSection
+                        dKey={ t(
+                          ( t ) =>
+                            t.seo[ "json-ld-overview" ][ "type-overview" ][
+                              "web-page"
+                            ][ "video-overview" ][ "associated-media-url" ],
+                        ) }
+                        dValue={ url }
+                        isOptional
+                        isKeyPreformatted
+                        isValuePreformatted
+                      />
+                    </DescriptionList>
+                  );
+                } }
+              />
+            }
+            isKeyPreformatted
+          />
+        ) }
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1168,6 +1390,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1180,6 +1403,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
@@ -1192,6 +1416,7 @@ function Video( { video }: IVideoProps ) {
           isKeyPreformatted
           isValuePreformatted
         />
+
         <DescriptionSection
           dKey={ t(
             ( t ) =>
