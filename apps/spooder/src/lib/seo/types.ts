@@ -1,14 +1,8 @@
-import type { IElementType, IMaybe, IOneOrMany } from "@repo/ui/types";
+import type { IMaybe, IOneOrMany } from "@repo/ui/types";
 import type { IJSONLDMeta } from "./json-ld/types";
 import type { IKnownMetaName } from "./known-meta-names";
 
 export const knownMetaAttributes = new Set( [ "name", "content" ] as const );
-
-export function isKnownMetaAttribute( input: unknown ) {
-  return knownMetaAttributes.has(
-    input as IElementType< typeof knownMetaAttributes >,
-  );
-}
 
 export interface ISEO {
   charSet?: IOneOrMany< string >;
@@ -32,6 +26,7 @@ export interface ISEO {
   twitter?: ITwitterTags;
   jsonLD?: IJSONLDMeta;
   httpEquiv?: IHTTPEquiv;
+  miscellaneous?: IMiscellaneousMeta;
   unknownMetaTags: IUnknownMetaTag[];
   invalidMetaTags: IInvalidMetaTag[];
 }
@@ -62,7 +57,7 @@ export interface IOpenGraphArticle {
   modifiedTime?: string;
   expirationTime?: string;
   author?: string;
-  publisher?: string
+  publisher?: string;
   tags?: string[];
 }
 
@@ -79,12 +74,11 @@ export interface ITwitterTags {
   };
   creator?: string;
   card?: string;
-  url?: string
-  domain?:string
-  
+  url?: string;
+  domain?: string;
+
   unknownTags?: ITwitterMetaTag[];
 }
-
 
 export interface IHTTPEquiv {
   known?: IHTTPEquivTag[];
@@ -117,7 +111,9 @@ export interface ITwitterMetaTag {
 }
 
 export interface IMiscellaneousMeta {
-  
+  title?: IOneOrMany< string >;
+  fediverseCreator?: IOneOrMany< string >;
+  bubblesFediverse?: IOneOrMany< string >;
 }
 
 export interface IUnknownMetaTag

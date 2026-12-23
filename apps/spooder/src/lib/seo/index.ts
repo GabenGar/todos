@@ -10,6 +10,7 @@ export {
   IHTTPEquiv,
   IHTTPEquivTag,
   IMetaTag,
+  IMiscellaneousMeta,
   IOpenGraph,
   IOpenGraphArticle,
   IOpenGraphMetaTag,

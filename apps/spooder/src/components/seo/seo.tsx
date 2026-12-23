@@ -7,6 +7,7 @@ import type { ISEO } from "#lib/seo";
 import { HTTPEquivView } from "./http-equiv";
 import { JSONLDOverview } from "./json-ld/json-ld";
 import { MetaTagView } from "./meta";
+import { MiscellaneousOverview } from "./miscellaneous";
 import { OpenGraphView } from "./opengraph/opengraph";
 import { TwitterOverview } from "./twitter";
 import { UnknownMetaTagView } from "./unknown-meta";
@@ -41,6 +42,7 @@ export function SEOView( { seo }: ISEOViewProps ) {
     jsonLD,
     invalidMetaTags,
     httpEquiv,
+    miscellaneous,
   } = seo;
 
   return (
@@ -205,7 +207,10 @@ export function SEOView( { seo }: ISEOViewProps ) {
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "http-equiv" ] ) }
           dValue={
-            <Details summary={ Object.keys( httpEquiv ).length }>
+            <Details
+              summary={ Object.keys( httpEquiv ).length }
+              isSummaryPreformatted
+            >
               <HTTPEquivView httpEquiv={ httpEquiv } />
             </Details>
           }
@@ -217,7 +222,10 @@ export function SEOView( { seo }: ISEOViewProps ) {
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "opengraph" ] ) }
           dValue={
-            <Details summary={ Object.keys( openGraph ).length }>
+            <Details
+              summary={ Object.keys( openGraph ).length }
+              isSummaryPreformatted
+            >
               <OpenGraphView openGraph={ openGraph } />
             </Details>
           }
@@ -229,7 +237,10 @@ export function SEOView( { seo }: ISEOViewProps ) {
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "twitter" ] ) }
           dValue={
-            <Details summary={ Object.keys( twitter ).length }>
+            <Details
+              summary={ Object.keys( twitter ).length }
+              isSummaryPreformatted
+            >
               <TwitterOverview twitter={ twitter } />
             </Details>
           }
@@ -241,8 +252,26 @@ export function SEOView( { seo }: ISEOViewProps ) {
         <DescriptionSection
           dKey={ t( ( t ) => t.seo[ "json-ld" ] ) }
           dValue={
-            <Details summary={ Object.keys( jsonLD ).length }>
+            <Details
+              summary={ Object.keys( jsonLD ).length }
+              isSummaryPreformatted
+            >
               <JSONLDOverview jsonLD={ jsonLD } />
+            </Details>
+          }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! miscellaneous ? undefined : (
+        <DescriptionSection
+          dKey={ t( ( t ) => t.seo[ "miscellaneous" ] ) }
+          dValue={
+            <Details
+              summary={ Object.keys( miscellaneous ).length }
+              isSummaryPreformatted
+            >
+              <MiscellaneousOverview miscellaneous={ miscellaneous } />
             </Details>
           }
           isKeyPreformatted

@@ -9,7 +9,9 @@ export type IRequiredSome< Type, Key extends keyof Type > = Omit< Type, Key > &
   Pick< Required< Type >, Key >;
 
 /**
- * Stolen from [github](https://github.com/microsoft/TypeScript/issues/1897#issuecomment-822032151).
+ * Stolen from [github][1]].
+ * 
+ * [1]: https://github.com/microsoft/TypeScript/issues/1897#issuecomment-822032151
  */
 export type IJSONAble =
   | string

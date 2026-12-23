@@ -11,6 +11,10 @@ import {
 } from "#lib/seo";
 import { collectHTTPEquivElement, isHTTPEquivElement } from "./http-equiv";
 import { collectJSONLD } from "./json-ld/json-ld";
+import {
+  collectMiscellaneousElement,
+  isMiscellaneousElement,
+} from "./miscellaneous";
 import { collectTwitterElement, isTwitterElement } from "./twitter";
 
 interface IResult {
@@ -44,6 +48,7 @@ export async function collectSEO(): Promise< IResult > {
     openGraph,
     twitter,
     httpEquiv,
+    miscellaneous,
   } = collectKnownMetaTags( known );
   const jsonLD = collectJSONLD();
 
@@ -128,6 +133,10 @@ export async function collectSEO(): Promise< IResult > {
 
   if ( jsonLD ) {
     seo.jsonLD = jsonLD;
+  }
+
+  if ( miscellaneous ) {
+    seo.miscellaneous = miscellaneous;
   }
 
   const result: IResult = {
@@ -302,6 +311,7 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
   const openGraph: Required< ISEO >[ "openGraph" ] = {};
   const twitter: Required< ISEO >[ "twitter" ] = {};
   const httpEquiv: Required< ISEO >[ "httpEquiv" ] = {};
+  const miscellaneous: Required< ISEO >[ "miscellaneous" ] = {};
 
   if ( openGraphPrefix ) {
     openGraph.prefix = openGraphPrefix;
@@ -322,6 +332,12 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
 
     if ( isTwitterElement( element ) ) {
       collectTwitterElement( twitter, element );
+
+      continue;
+    }
+
+    if ( isMiscellaneousElement( element ) ) {
+      collectMiscellaneousElement( miscellaneous, element );
 
       continue;
     }
@@ -377,12 +393,19 @@ function collectKnownMetaTags( elements: HTMLMetaElement[] ): ISEOMeta {
     result.twitter = twitter;
   }
 
+  if ( Object.keys( miscellaneous ).length !== 0 ) {
+    result.miscellaneous = miscellaneous;
+  }
+
   return result;
 }
 
 function normalizeLookupKey(
   name: ISupportedName,
-): Exclude< ISEOKey, "openGraph" | "twitter" | "jsonLD" | "httpEquiv" > {
+): Exclude<
+  ISEOKey,
+  "openGraph" | "twitter" | "jsonLD" | "httpEquiv" | "miscellaneous"
+> {
   switch ( name ) {
     case "application-name": {
       return "applicationName";

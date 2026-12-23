@@ -1,5 +1,6 @@
 import { mergeSets } from "@repo/ui/sets";
 import type { IElementType } from "@repo/ui/types";
+import { miscellaneousMetaNames } from "./miscellaneous";
 import { whatwgMetaNames } from "./whatwg";
 
 /**
@@ -40,6 +41,7 @@ const knownMetaNames = mergeSets(
   htmlMetaNames,
   otherMetaNames,
   whatwgMetaNames,
+  miscellaneousMetaNames,
 );
 
 export type IKnownMetaName = IElementType< typeof knownMetaNames >;

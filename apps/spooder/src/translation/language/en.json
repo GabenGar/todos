@@ -33,6 +33,7 @@
     "twitter": "Twitter",
     "json-ld": "JSON-LD",
     "http-equiv": "HTTP Equivalent",
+    "miscellaneous": "Miscellaneous",
     "unknown-meta-elements": "Unknown meta elements",
     "invalid-meta-elements": "Invalid meta elements",
     "meta-tag-overview": {
@@ -406,6 +407,11 @@
           "item-list-element-position": "Position"
         }
       }
+    },
+    "miscellaneous-overview": {
+      "title": "Title (\"title\")",
+      "fediverse-creator": "Fediverse creator (\"fediverse:creator\")",
+      "bubbles-fediverse": "Bubble fediverse (\"bubbles:fediverse\")"
     }
   }
 }

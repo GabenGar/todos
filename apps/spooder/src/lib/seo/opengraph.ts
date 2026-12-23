@@ -23,7 +23,7 @@ export const openGraphMetaNames = new Set( [
   "article:expiration_time",
   "article:author",
   "article:tag",
-  "article:publisher"
+  "article:publisher",
 ] as const );
 
 type IOpenGraphMetaName = IElementType< typeof openGraphMetaNames >;
@@ -232,8 +232,8 @@ export function collectOpenGraphElement(
         }
 
         case "article:publisher": {
-          openGraph.article.publisher = content
-          break
+          openGraph.article.publisher = content;
+          break;
         }
 
         default: {
@@ -242,6 +242,8 @@ export function collectOpenGraphElement(
           );
         }
       }
+
+      break;
     }
 
     default: {
