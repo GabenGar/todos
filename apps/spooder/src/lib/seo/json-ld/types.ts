@@ -6,6 +6,7 @@ import type { IBreadcrumbListJSONLD } from "./types/breadcrumb-list";
 import type { IFAQPageJSONLD } from "./types/faq-page";
 import type { IOrganizationJSONLD } from "./types/organization";
 import type { IPersonJSONLD } from "./types/person";
+import type { IProductJSONLD } from "./types/product";
 import type { IProfilePageJSONLD } from "./types/profile-page";
 import type { ISoftwareApplicationJSONLD } from "./types/software-application";
 import type { IVideoObjectJSONLD } from "./types/video-object";
@@ -26,6 +27,7 @@ const knownJSONLDTypes = new Set<
   "BlogPosting",
   "BreadcrumbList",
   "Person",
+  "Product",
 ] );
 
 type IKnownJSONLDType = IElementType< typeof knownJSONLDTypes >;
@@ -46,7 +48,8 @@ export type IKnownJSONLD =
   | IVideoObjectJSONLD
   | IBlogPostingJSONLD
   | IPersonJSONLD
-  | IBreadcrumbListJSONLD;
+  | IBreadcrumbListJSONLD
+  | IProductJSONLD;
 
 export interface IValidJSONLD {
   "@context": string;

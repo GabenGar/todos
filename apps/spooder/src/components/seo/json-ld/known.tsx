@@ -7,15 +7,16 @@ import { type IJSONLD, isGraphJSONLD } from "#lib/seo/json-ld";
 import { JSONLDGraph } from "./graph";
 import { ArticleJSONLD } from "./json-ld-types/article";
 import { BlogPostingJSONLD } from "./json-ld-types/blog-posting";
+import { BreadcrumbListJSONLD } from "./json-ld-types/breadcrumb-list";
 import { FAQPageJSONLD } from "./json-ld-types/faq-page";
 import { OrganizationJSONLD } from "./json-ld-types/organization";
 import { PersonJSONLD } from "./json-ld-types/person";
+import { ProductJSONLD } from "./json-ld-types/product";
 import { ProfilePageJSONLD } from "./json-ld-types/profile-page";
 import { SoftwareApplicationJSONLD } from "./json-ld-types/software-application";
 import { VideoObjectJSONLD } from "./json-ld-types/video-object";
 import { WebPageJSONLD } from "./json-ld-types/web-page";
 import { WebsiteJSONLD } from "./json-ld-types/website";
-import { BreadcrumbList } from "./json-ld-types/breadcrumb-list";
 
 interface IProps {
   jsonLD: IJSONLD;
@@ -196,7 +197,16 @@ export function KnownJSONLDOverview( { jsonLD }: IProps ) {
             "type-name"
           ],
       );
-      component = <BreadcrumbList jsonLD={ jsonLD } />;
+      component = <BreadcrumbListJSONLD jsonLD={ jsonLD } />;
+      break;
+    }
+
+    case "Product": {
+      title = t(
+        ( t ) =>
+          t.seo[ "json-ld-overview" ][ "type-overview" ].product[ "type-name" ],
+      );
+      component = <ProductJSONLD jsonLD={ jsonLD } />;
       break;
     }
 

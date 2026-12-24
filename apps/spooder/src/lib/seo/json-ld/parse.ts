@@ -8,6 +8,7 @@ import { breadcrumbListKeys } from "./types/breadcrumb-list";
 import { faqPageKeys } from "./types/faq-page";
 import { organizationKeys } from "./types/organization";
 import { personKeys } from "./types/person";
+import { productKeys } from "./types/product";
 import { profilePageKeys } from "./types/profile-page";
 import { softwareApplicationKeys } from "./types/software-application";
 import { videoObjectKeys } from "./types/video-object";
@@ -75,6 +76,11 @@ export function parseKnownJSONLD( input: IKnownJSONLD ): IJSONLD {
 
     case "BreadcrumbList": {
       unknownKeys = collectUnknownObjectKeys( input, breadcrumbListKeys );
+      break;
+    }
+
+    case "Product": {
+      unknownKeys = collectUnknownObjectKeys( input, productKeys );
       break;
     }
 

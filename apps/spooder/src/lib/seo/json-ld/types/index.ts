@@ -4,6 +4,7 @@ export { IBreadcrumbListJSONLD } from "./breadcrumb-list";
 export { IFAQPageJSONLD } from "./faq-page";
 export { IOrganizationJSONLD } from "./organization";
 export { IPersonJSONLD } from "./person";
+export { IProductJSONLD } from "./product";
 export { IProfilePageJSONLD } from "./profile-page";
 export { ISoftwareApplicationJSONLD } from "./software-application";
 export { IVideoObjectJSONLD } from "./video-object";

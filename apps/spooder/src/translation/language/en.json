@@ -405,6 +405,26 @@
           "item-list-element-item": "Item",
           "item-list-element-name": "Name",
           "item-list-element-position": "Position"
+        },
+        "product": {
+          "type-name": "Product",
+          "name": "Name",
+          "description": "Description",
+          "sku": "SKU",
+          "offers": "Offers",
+          "offers-availability": "Availability",
+          "offers-price": "Price",
+          "offers-price-currency": "Price currency",
+          "offers-url": "URL",
+          "image": "Image",
+          "aggregate-rating": "Aggregate rating",
+          "aggregate-rating-review-count": "Review count",
+          "aggregate-rating-rating-value": "Rating value",
+          "aggregate-rating-best-rating": "Best rating",
+          "aggregate-rating-worst-rating": "Worst rating",
+          "brand": "Brand",
+          "brand-type": "Type",
+          "brand-name": "Name"
         }
       }
     },

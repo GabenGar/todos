@@ -7,7 +7,7 @@ interface IProps {
   jsonLD: IBreadcrumbListJSONLD;
 }
 
-export function BreadcrumbList( { jsonLD }: IProps ) {
+export function BreadcrumbListJSONLD( { jsonLD }: IProps ) {
   const { t } = useTranslation();
   const { itemListElement } = jsonLD;
 
