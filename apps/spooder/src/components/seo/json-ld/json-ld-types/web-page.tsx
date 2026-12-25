@@ -24,6 +24,8 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
     potentialAction,
     publisher,
     video,
+    author,
+    image,
   } = jsonLD;
 
   return (
@@ -57,6 +59,17 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
               .description,
         ) }
         dValue={ description }
+        isOptional
+        isKeyPreformatted
+        isValuePreformatted
+      />
+
+      <DescriptionSection
+        dKey={ t(
+          ( t ) =>
+            t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ].image,
+        ) }
+        dValue={ image }
         isOptional
         isKeyPreformatted
         isValuePreformatted
@@ -145,6 +158,33 @@ export function WebPageJSONLD( { jsonLD }: IProps ) {
                 .breadcrumb,
           ) }
           dValue={ <Breadcrumb breadcrumb={ breadcrumb } /> }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! author ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ][ "web-page" ]
+                .author,
+          ) }
+          dValue={
+            <DescriptionList isNested>
+              <DescriptionSection
+                dKey={ t(
+                  ( t ) =>
+                    t.seo[ "json-ld-overview" ][ "type-overview" ][
+                      "web-page"
+                    ][ "author-id" ],
+                ) }
+                dValue={ author[ "@id" ] }
+                isOptional
+                isKeyPreformatted
+                isValuePreformatted
+              />
+            </DescriptionList>
+          }
           isKeyPreformatted
         />
       ) }

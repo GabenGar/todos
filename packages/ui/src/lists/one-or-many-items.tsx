@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import type { IOneOrMany, IPartialSome } from "@repo/core/types";
 import { Details, type IDetailsProps } from "#details";
 import { Preformatted } from "#formatting";
-import type { IOneOrMany, IPartialSome } from "#types";
 import { type IListProps, List, ListItem } from "./list";
 
 interface IProps< Type >
@@ -20,6 +20,7 @@ interface IWrapperProps
     IPartialSome< IDetailsProps, "summary" >,
     "summary" | "isSummaryPreformatted"
   > {
+  count?: number;
   children: ReactNode;
 }
 
@@ -33,6 +34,7 @@ export function OneOrManyItems< Type >( {
 }: IProps< Type > ) {
   return (
     <Wrapper
+      count={ ! Array.isArray( item ) ? undefined : item.length }
       summary={ summary }
       isSummaryPreformatted={ isSummaryPreformatted }
     >
@@ -60,11 +62,12 @@ export function OneOrManyItems< Type >( {
 }
 
 function Wrapper( {
+  count,
   summary,
   isSummaryPreformatted,
   children,
 }: IWrapperProps ) {
-  return ! summary ? (
+  return ! summary || count === undefined || count < 2 ? (
     children
   ) : (
     <Details

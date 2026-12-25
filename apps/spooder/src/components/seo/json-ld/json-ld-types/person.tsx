@@ -1,6 +1,7 @@
 import { DescriptionSection } from "@repo/ui/description-list";
 import { useTranslation } from "#hooks";
 import type { IPersonJSONLD } from "#lib/seo/json-ld/types";
+import { OneOrManyItems } from "@repo/ui/lists";
 
 interface IProps {
   jsonLD: IPersonJSONLD;
@@ -17,6 +18,7 @@ export function PersonJSONLD( { jsonLD }: IProps ) {
     nationality,
     birthDate,
     url,
+    sameAs,
   } = jsonLD;
   return (
     <>
@@ -97,6 +99,28 @@ export function PersonJSONLD( { jsonLD }: IProps ) {
         isKeyPreformatted
         isValuePreformatted
       />
+
+      { ! sameAs ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ].person[
+                "same-as"
+              ],
+          ) }
+          dValue={
+            <OneOrManyItems
+              isOrdered
+              summary={ sameAs.length }
+              isSummaryPreformatted
+              item={ sameAs }
+              itemElement={ ( sameAs ) => sameAs }
+              isItemPreformatted
+            />
+          }
+          isKeyPreformatted
+        />
+      ) }
 
       <DescriptionSection
         dKey={ t(

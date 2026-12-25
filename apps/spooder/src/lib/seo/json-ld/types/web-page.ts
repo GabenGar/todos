@@ -7,6 +7,10 @@ export interface IWebPageJSONLD extends IValidJSONLD {
   name?: string;
   description?: string;
   inLanguage?: string;
+  image?: string;
+  author?: {
+    "@id"?: string;
+  };
   publisher?: {
     "@type": string;
     name?: string;
@@ -137,7 +141,9 @@ export const webPageKeys = mergeSets(
     "isPartOf",
     "name",
     "potentialAction",
+    "author",
     "publisher",
     "video",
+    "image",
   ] ),
 );

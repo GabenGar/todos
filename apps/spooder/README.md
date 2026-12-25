@@ -128,6 +128,7 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 - https://schema.org
 - https://gmpg.org/xfn/11
 - https://brittlebit.org/specifications/html-meta-nonfiction/specification-for-html-meta-element-with-name-value-nonfiction.html
+- https://www.rtalabel.org/index.php?content=howto
 
 [1]: https://turborepo.dev/docs/reference/prune
 [2]: https://react.dev/reference/react-dom/components/common#common-props

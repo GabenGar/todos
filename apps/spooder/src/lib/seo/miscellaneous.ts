@@ -7,11 +7,10 @@ export const miscellaneousMetaNames = new Set( [
   "title",
   "fediverse:creator",
   "bubbles:fediverse",
+  "revisit-after",
 ] as const );
 
-type IMiscellaneousMetaName = IElementType<
-  typeof miscellaneousMetaNames
->;
+type IMiscellaneousMetaName = IElementType< typeof miscellaneousMetaNames >;
 
 export function isMiscellaneousElement( element: HTMLMetaElement ): boolean {
   const name = element.getAttribute( "name" ) ?? undefined;
@@ -51,6 +50,12 @@ export function collectMiscellaneousElement(
 
     case "bubbles:fediverse": {
       addValueToObject( miscellaneous, "bubblesFediverse", content );
+
+      break;
+    }
+
+    case "revisit-after": {
+      addValueToObject( miscellaneous, "revisitAfter", content );
 
       break;
     }

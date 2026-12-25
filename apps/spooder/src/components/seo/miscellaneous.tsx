@@ -9,7 +9,8 @@ interface IProps {
 
 export function MiscellaneousOverview( { miscellaneous }: IProps ) {
   const { t } = useTranslation();
-  const { title, fediverseCreator, bubblesFediverse } = miscellaneous;
+  const { title, fediverseCreator, bubblesFediverse, revisitAfter } =
+    miscellaneous;
 
   return (
     <DescriptionList>
@@ -65,6 +66,27 @@ export function MiscellaneousOverview( { miscellaneous }: IProps ) {
               isSummaryPreformatted
               item={ bubblesFediverse }
               itemElement={ ( bubblesFediverse ) => bubblesFediverse }
+              isItemPreformatted
+            />
+          }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! revisitAfter ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) => t.seo[ "miscellaneous-overview" ][ "revisit-after" ],
+          ) }
+          dValue={
+            <OneOrManyItems
+              isOrdered
+              summary={
+                Array.isArray( revisitAfter ) ? revisitAfter.length : 1
+              }
+              isSummaryPreformatted
+              item={ revisitAfter }
+              itemElement={ ( revisitAfter ) => revisitAfter }
               isItemPreformatted
             />
           }

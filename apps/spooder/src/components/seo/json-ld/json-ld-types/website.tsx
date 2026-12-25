@@ -1,4 +1,5 @@
 import { DescriptionList, DescriptionSection } from "@repo/ui/description-list";
+import { OneOrManyItems } from "@repo/ui/lists";
 import { useTranslation } from "#hooks";
 import type { IWebSiteJSONLD } from "#lib/seo/json-ld/types";
 
@@ -16,6 +17,7 @@ export function WebsiteJSONLD( { jsonLD }: IWebsiteProps ) {
     alternateName,
     description,
     inLanguage,
+    author,
   } = jsonLD;
 
   return (
@@ -40,18 +42,31 @@ export function WebsiteJSONLD( { jsonLD }: IWebsiteProps ) {
         isValuePreformatted
       />
 
-      <DescriptionSection
-        dKey={ t(
-          ( t ) =>
-            t.seo[ "json-ld-overview" ][ "type-overview" ].website[
-              "alternate-name"
-            ],
-        ) }
-        dValue={ alternateName }
-        isOptional
-        isKeyPreformatted
-        isValuePreformatted
-      />
+      { ! alternateName ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ].website[
+                "alternate-name"
+              ],
+          ) }
+          dValue={
+            <OneOrManyItems
+              isOrdered
+              summary={
+                ! Array.isArray( alternateName )
+                  ? undefined
+                  : alternateName.length
+              }
+              isSummaryPreformatted
+              item={ alternateName }
+              itemElement={ ( alternateName ) => alternateName }
+              isItemPreformatted
+            />
+          }
+          isKeyPreformatted
+        />
+      ) }
 
       <DescriptionSection
         dKey={ t(
@@ -64,18 +79,55 @@ export function WebsiteJSONLD( { jsonLD }: IWebsiteProps ) {
         isValuePreformatted
       />
 
-      <DescriptionSection
-        dKey={ t(
-          ( t ) =>
-            t.seo[ "json-ld-overview" ][ "type-overview" ].website[
-              "in-language"
-            ],
-        ) }
-        dValue={ inLanguage }
-        isOptional
-        isKeyPreformatted
-        isValuePreformatted
-      />
+      { ! inLanguage ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ].website[
+                "in-language"
+              ],
+          ) }
+          dValue={
+            <OneOrManyItems
+              isOrdered
+              summary={
+                ! Array.isArray( inLanguage ) ? undefined : inLanguage.length
+              }
+              isSummaryPreformatted
+              item={ inLanguage }
+              itemElement={ ( inLanguage ) => inLanguage }
+              isItemPreformatted
+            />
+          }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! author ? undefined : (
+        <DescriptionSection
+          dKey={ t(
+            ( t ) =>
+              t.seo[ "json-ld-overview" ][ "type-overview" ].website.author,
+          ) }
+          dValue={
+            <DescriptionList isNested>
+              <DescriptionSection
+                dKey={ t(
+                  ( t ) =>
+                    t.seo[ "json-ld-overview" ][ "type-overview" ].website[
+                      "author-id"
+                    ],
+                ) }
+                dValue={ author[ "@id" ] }
+                isOptional
+                isKeyPreformatted
+                isValuePreformatted
+              />
+            </DescriptionList>
+          }
+          isKeyPreformatted
+        />
+      ) }
 
       { ! publisher ? undefined : (
         <DescriptionSection

@@ -114,6 +114,7 @@ export interface IMiscellaneousMeta {
   title?: IOneOrMany< string >;
   fediverseCreator?: IOneOrMany< string >;
   bubblesFediverse?: IOneOrMany< string >;
+  revisitAfter?: IOneOrMany< string >
 }
 
 export interface IUnknownMetaTag

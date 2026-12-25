@@ -11,6 +11,7 @@ export interface IPersonJSONLD extends IValidJSONLD {
   image?: string;
   description?: string;
   url?: string;
+  sameAs?: string[];
 }
 
 export const personKeys = mergeSets(
@@ -24,5 +25,6 @@ export const personKeys = mergeSets(
     "nationality",
     "birthDate",
     "url",
+    "sameAs"
   ] ),
 );
