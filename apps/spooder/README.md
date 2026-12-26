@@ -108,6 +108,12 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name
+- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link
+- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel
+- https://www.iana.org/assignments/link-relations
+- https://html.spec.whatwg.org/multipage/links.html#linkTypes
+- https://microformats.org/wiki/existing-rel-values
+- https://html.spec.whatwg.org/multipage/links.html#other-link-types
 - https://wiki.whatwg.org/wiki/MetaExtensions
 - https://microformats.org/wiki/existing-rel-values
 - https://github.com/dvorapa/meta-version
