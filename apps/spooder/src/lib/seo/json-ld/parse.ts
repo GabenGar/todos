@@ -11,6 +11,7 @@ import { personKeys } from "./types/person";
 import { productKeys } from "./types/product";
 import { profilePageKeys } from "./types/profile-page";
 import { softwareApplicationKeys } from "./types/software-application";
+import { techArticleKeys } from "./types/tech-article";
 import { videoObjectKeys } from "./types/video-object";
 import { webPageKeys } from "./types/web-page";
 import { websiteKeys } from "./types/web-site";
@@ -81,6 +82,11 @@ export function parseKnownJSONLD( input: IKnownJSONLD ): IJSONLD {
 
     case "Product": {
       unknownKeys = collectUnknownObjectKeys( input, productKeys );
+      break;
+    }
+
+    case "TechArticle": {
+      unknownKeys = collectUnknownObjectKeys( input, techArticleKeys );
       break;
     }
 

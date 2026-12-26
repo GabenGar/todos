@@ -431,6 +431,12 @@
           "brand": "Brand",
           "brand-type": "Type",
           "brand-name": "Name"
+        },
+        "tech-article": {
+          "type-name": "Tech article",
+          "headline": "Headline", 
+          "date-published": "Publication date", 
+          "url": "URL"
         }
       }
     },

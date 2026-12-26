@@ -7,6 +7,7 @@ export { IPersonJSONLD } from "./person";
 export { IProductJSONLD } from "./product";
 export { IProfilePageJSONLD } from "./profile-page";
 export { ISoftwareApplicationJSONLD } from "./software-application";
+export { ITechArticleJSONLD } from "./tech-article";
 export { IVideoObjectJSONLD } from "./video-object";
 export { IWebPageJSONLD } from "./web-page";
 export { IWebSiteJSONLD } from "./web-site";
