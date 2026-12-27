@@ -116,6 +116,7 @@ Then it's some [React Router][3] stuff, presumably related to lazy route mechani
 - https://html.spec.whatwg.org/multipage/links.html#other-link-types
 - https://wiki.whatwg.org/wiki/MetaExtensions
 - https://microformats.org/wiki/existing-rel-values
+- https://developer.mozilla.org/en-US/docs/Web/XML/Guides/OpenSearch
 - https://github.com/dvorapa/meta-version
 - https://ogp.me
 - https://json-ld.org

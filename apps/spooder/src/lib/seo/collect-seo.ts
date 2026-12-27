@@ -11,6 +11,7 @@ import {
 } from "#lib/seo";
 import { collectHTTPEquivElement, isHTTPEquivElement } from "./http-equiv";
 import { collectJSONLD } from "./json-ld/json-ld";
+import { collectLinks } from "./links";
 import {
   collectMiscellaneousElement,
   isMiscellaneousElement,
@@ -51,6 +52,7 @@ export async function collectSEO(): Promise< IResult > {
     miscellaneous,
   } = collectKnownMetaTags( known );
   const jsonLD = collectJSONLD();
+  const links = collectLinks();
 
   const seo: ISEO = {
     charSet,
@@ -137,6 +139,10 @@ export async function collectSEO(): Promise< IResult > {
 
   if ( miscellaneous ) {
     seo.miscellaneous = miscellaneous;
+  }
+
+  if ( links ) {
+    seo.links = links;
   }
 
   const result: IResult = {
@@ -296,7 +302,12 @@ type ISupportedName = IElementType< typeof supportedNames >;
 
 type ISEOMeta = Omit<
   ISEO,
-  "charSet" | "title" | "unknownMetaTags" | "invalidMetaTags" | "jsonLD"
+  | "charSet"
+  | "title"
+  | "unknownMetaTags"
+  | "invalidMetaTags"
+  | "jsonLD"
+  | "links"
 >;
 
 type ISEOKey = keyof ISEOMeta;

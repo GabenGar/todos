@@ -1,4 +1,5 @@
 import type { IMaybe, IOneOrMany } from "@repo/ui/types";
+import type { IElementAttributeMapping } from "#lib/dom";
 import type { IJSONLDMeta } from "./json-ld/types";
 import type { IKnownMetaName } from "./known-meta-names";
 
@@ -27,6 +28,7 @@ export interface ISEO {
   jsonLD?: IJSONLDMeta;
   httpEquiv?: IHTTPEquiv;
   miscellaneous?: IMiscellaneousMeta;
+  links?: IMaybe< IElementAttributeMapping[] >;
   unknownMetaTags: IUnknownMetaTag[];
   invalidMetaTags: IInvalidMetaTag[];
 }
@@ -114,7 +116,7 @@ export interface IMiscellaneousMeta {
   title?: IOneOrMany< string >;
   fediverseCreator?: IOneOrMany< string >;
   bubblesFediverse?: IOneOrMany< string >;
-  revisitAfter?: IOneOrMany< string >
+  revisitAfter?: IOneOrMany< string >;
 }
 
 export interface IUnknownMetaTag

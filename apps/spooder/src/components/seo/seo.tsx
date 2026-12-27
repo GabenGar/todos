@@ -6,6 +6,7 @@ import { useTranslation } from "#hooks";
 import type { ISEO } from "#lib/seo";
 import { HTTPEquivView } from "./http-equiv";
 import { JSONLDOverview } from "./json-ld/json-ld";
+import { SEOLinks } from "./links";
 import { MetaTagView } from "./meta";
 import { MiscellaneousOverview } from "./miscellaneous";
 import { OpenGraphView } from "./opengraph/opengraph";
@@ -43,6 +44,7 @@ export function SEOView( { seo }: ISEOViewProps ) {
     invalidMetaTags,
     httpEquiv,
     miscellaneous,
+    links,
   } = seo;
 
   return (
@@ -274,6 +276,14 @@ export function SEOView( { seo }: ISEOViewProps ) {
               <MiscellaneousOverview miscellaneous={ miscellaneous } />
             </Details>
           }
+          isKeyPreformatted
+        />
+      ) }
+
+      { ! links ? undefined : (
+        <DescriptionSection
+          dKey={ t( ( t ) => t.seo[ "links" ] ) }
+          dValue={ <SEOLinks links={ links } /> }
           isKeyPreformatted
         />
       ) }
