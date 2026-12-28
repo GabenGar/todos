@@ -28,7 +28,7 @@ export interface ISEO {
   jsonLD?: IJSONLDMeta;
   httpEquiv?: IHTTPEquiv;
   miscellaneous?: IMiscellaneousMeta;
-  links?: IMaybe< IElementAttributeMapping[] >;
+  links?: ILinks;
   unknownMetaTags: IUnknownMetaTag[];
   invalidMetaTags: IInvalidMetaTag[];
 }
@@ -117,6 +117,12 @@ export interface IMiscellaneousMeta {
   fediverseCreator?: IOneOrMany< string >;
   bubblesFediverse?: IOneOrMany< string >;
   revisitAfter?: IOneOrMany< string >;
+}
+
+export interface ILinks {
+  known?: IElementAttributeMapping[] 
+  unknown?: IElementAttributeMapping[]
+  invalid?: IElementAttributeMapping[]
 }
 
 export interface IUnknownMetaTag

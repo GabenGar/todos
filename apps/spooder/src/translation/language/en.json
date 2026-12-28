@@ -448,6 +448,9 @@
       "revisit-after": "Revisit after (\"revisit-after\")"
     },
     "links-overview": {
+      "known": "Known",
+      "unknown":"Unknown",
+      "invalid":"Invalid",
       "link-overview": {
         "key-count": "Keys {{count}}"
       }
