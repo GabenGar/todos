@@ -1,25 +1,22 @@
 import { isEmptyArray } from "@repo/core/arrays";
 import { isEmptyObject } from "@repo/core/objects";
-import type { IElementType, IMaybe } from "@repo/core/types";
+import type { IMaybe } from "@repo/core/types";
 import {
   collectAttributes,
   type IElementAttributeMapping,
   selectLinkElements,
 } from "#lib/dom";
-import type { ILinks } from "../types";
+import { collectKnownLink, isKnownLinkElement } from "./known";
+import type { IKnownRundown, ILinksMeta } from "./types";
 
-const knownRels = new Set( [ "stylesheet" ] as const );
-
-type IKnownRel = IElementType< typeof knownRels >;
-
-export function collectLinks(): IMaybe< ILinks > {
+export function collectLinks(): IMaybe< ILinksMeta > {
   const links = selectLinkElements();
 
   if ( links.length === 0 ) {
     return;
   }
 
-  const known: IElementAttributeMapping[] = [];
+  const known: IKnownRundown = {};
   const unknown: IElementAttributeMapping[] = [];
   const invalid: IElementAttributeMapping[] = [];
 
@@ -30,30 +27,23 @@ export function collectLinks(): IMaybe< ILinks > {
       continue;
     }
 
-    // assume `<link>` with "rel" is invalid
+    // assume `<link>` without "rel" is invalid
     if ( element.relList.length === 0 ) {
       invalid.push( mapping );
       continue;
     }
 
-    // for now assume more than one "rel" attribute
-    // is unknown
-    if ( element.relList.length !== 1 ) {
-      unknown.push( mapping );
-      continue;
-    }
-
-    if ( isKnownRel( element.rel ) ) {
-      known.push( mapping );
+    if ( isKnownLinkElement( element ) ) {
+      collectKnownLink( element, mapping, known );
       continue;
     }
 
     unknown.push( mapping );
   }
 
-  const result: ILinks = {};
+  const result: ILinksMeta = {};
 
-  if ( ! isEmptyArray( known ) ) {
+  if ( ! isEmptyObject( known ) ) {
     result.known = known;
   }
 
@@ -66,8 +56,4 @@ export function collectLinks(): IMaybe< ILinks > {
   }
 
   return isEmptyObject( result ) ? undefined : result;
-}
-
-function isKnownRel( input: unknown ): input is IKnownRel {
-  return knownRels.has( input as IKnownRel );
 }

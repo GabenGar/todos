@@ -451,6 +451,7 @@
       "known": "Known",
       "unknown":"Unknown",
       "invalid":"Invalid",
+      "stylesheet": "Stylesheet",
       "link-overview": {
         "key-count": "Keys {{count}}"
       }

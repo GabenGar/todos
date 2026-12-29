@@ -1,10 +1,11 @@
 import { isEmptyArray } from "#arrays";
 import { isNullish } from "#utils";
 
-export function addValueToObject< ObjectType extends object >(
+export function addValueToObject< ObjectType extends object>(
   object: ObjectType,
   key: keyof ObjectType,
-  value: ObjectType[ keyof ObjectType ],
+  value: unknown,
+  isMany?: boolean
 ): void {
   if ( isNullish( value ) ) {
     return;
@@ -13,7 +14,8 @@ export function addValueToObject< ObjectType extends object >(
   const oldValue = object[ key ];
 
   if ( isNullish( oldValue ) ) {
-    object[ key ] = value;
+    // @ts-expect-error too much of a hassle
+    object[ key ] = isMany ? [value] : value;
 
     return;
   }

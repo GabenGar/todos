@@ -14,7 +14,7 @@ export function SEOLinks( { links }: IProps ) {
   const { t } = useTranslation();
   const { known, unknown, invalid } = links;
   const totalCount =
-    ( known?.length ?? 0 ) +
+    ( (known?.stylesheet?.length ?? 0) ) +
     ( unknown?.length ?? 0 ) +
     ( invalid?.length ?? 0 );
 

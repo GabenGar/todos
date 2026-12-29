@@ -1,7 +1,7 @@
 import type { IMaybe, IOneOrMany } from "@repo/ui/types";
-import type { IElementAttributeMapping } from "#lib/dom";
 import type { IJSONLDMeta } from "./json-ld/types";
 import type { IKnownMetaName } from "./known-meta-names";
+import type { ILinksMeta } from "./links";
 
 export const knownMetaAttributes = new Set( [ "name", "content" ] as const );
 
@@ -28,7 +28,7 @@ export interface ISEO {
   jsonLD?: IJSONLDMeta;
   httpEquiv?: IHTTPEquiv;
   miscellaneous?: IMiscellaneousMeta;
-  links?: ILinks;
+  links?: ILinksMeta;
   unknownMetaTags: IUnknownMetaTag[];
   invalidMetaTags: IInvalidMetaTag[];
 }
@@ -119,11 +119,6 @@ export interface IMiscellaneousMeta {
   revisitAfter?: IOneOrMany< string >;
 }
 
-export interface ILinks {
-  known?: IElementAttributeMapping[] 
-  unknown?: IElementAttributeMapping[]
-  invalid?: IElementAttributeMapping[]
-}
 
 export interface IUnknownMetaTag
   extends Map< string, undefined | string | string[] > {}
